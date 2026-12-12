@@ -1,11 +1,25 @@
-<div align="center">
+# SMART HOTSPOT PRO
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+منصة تجارية متكاملة لإدارة شبكات الإنترنت والواي فاي (Multi-Tenant Captive Portal & Voucher Management)، مصممة بهوية فاخرة بالأسود الداكن والذهبي المعدني المتدرج مع دعم كامل للعربية (RTL) والإنجليزية (LTR).
 
-  <h1>Built with AI Studio</h2>
+## البنية البرمجية
+- `index.html` — بوابة المشتركين (Captive Portal)
+- `admin.html` — لوحة تحكم مالك الشبكة (Multi-Tenant Admin Console)
+- `server.ts` — خادم Express + Vite مع مصادقة آمنة وعزل كامل بين الشبكات
+- `supabase/schema.sql` — جداول ودوال Supabase (`networks`, `cards`, `sales_logs`, `get_public_network`, `redeem_hotspot_card`)
+- `mikrotik/login.html` — صفحة توجيه راوتر MikroTik Hotspot
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## التشغيل والتطوير
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## البناء والإنتاج
+```bash
+npm run build
+npm start
+```
 
-</div>
+---
+إعداد وتصميم. وضاح الزليل — رقم التواصل: 717763050

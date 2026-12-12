@@ -1,0 +1,121 @@
+:root {
+  --obsidian-950: #070709;
+  --obsidian-900: #0d0d11;
+  --obsidian-850: #131319;
+  --obsidian-800: #191922;
+  --gold-200: #f6e3a1;
+  --gold-300: #f0cf6b;
+  --gold-400: #d4af37;
+  --gold-500: #b88f1d;
+  --gold-600: #8c6a10;
+  --ivory-100: #f5f3ee;
+  --ivory-300: #c8c2b4;
+  --ivory-500: #8f897c;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Cairo', 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--obsidian-950);
+  color: var(--ivory-100);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Outfit', 'Cairo', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f9e6a2 0%, #d4af37 50%, #a87e15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #f3d578 0%, #d4af37 55%, #9f7714 100%);
+  color: #09090c;
+}
+
+.gold-gradient-bg:hover {
+  background: linear-gradient(135deg, #f7df91 0%, #dfbc47 55%, #b38719 100%);
+}
+
+.luxury-surface {
+  background: linear-gradient(180deg, rgba(22, 22, 29, 0.94) 0%, rgba(13, 13, 17, 0.98) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.luxury-surface-elevated {
+  background: linear-gradient(180deg, rgba(26, 26, 35, 0.98) 0%, rgba(15, 15, 20, 0.99) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark-gold scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles for Voucher Cards Sheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .voucher-print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+    padding: 8px !important;
+  }
+  .voucher-print-item {
+    border: 1px dashed #333333 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 10px !important;
+    break-inside: avoid !important;
+    border-radius: 6px !important;
+  }
+}

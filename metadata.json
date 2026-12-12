@@ -1,0 +1,6 @@
+{
+  "name": "SMART HOTSPOT PRO",
+  "description": "Commercial multi-tenant Wi-Fi Hotspot Captive Portal and voucher management platform with metallic gold & obsidian UI, offline wallet purchasing, QR login, MikroTik readiness, and Supabase cloud sync.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

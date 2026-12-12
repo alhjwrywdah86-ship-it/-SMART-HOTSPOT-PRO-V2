@@ -1,0 +1,65 @@
+<!--
+  MikroTik RouterOS Hotspot login.html Redirect Template
+  Upload this file to your MikroTik router under /hotspot/login.html
+  Replace YOUR_PORTAL_URL with your deployed SMART HOTSPOT PRO URL (e.g., https://your-portal.run.app/?net=your_slug)
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جاري التحويل لبوابة الشبكة...</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070709;
+      color: #f5f3ee;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    .box {
+      max-width: 420px;
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: #0f1014;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5d77f 0%, #d4af37 100%);
+      color: #09090b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>SMART HOTSPOT PRO</h2>
+    <p>جاري توجيهك إلى بوابة تسجيل الدخول...</p>
+    <form id="redirectForm" method="get" action="YOUR_PORTAL_URL">
+      <input type="hidden" name="net" value="YOUR_NETWORK_SLUG" />
+      <input type="hidden" name="mac" value="$(mac)" />
+      <input type="hidden" name="ip" value="$(ip)" />
+      <input type="hidden" name="link-login-only" value="$(link-login-only)" />
+      <input type="hidden" name="link-orig" value="$(link-orig)" />
+      <input type="hidden" name="chap-id" value="$(chap-id)" />
+      <input type="hidden" name="chap-challenge" value="$(chap-challenge)" />
+      <button type="submit" class="btn">اضغط هنا إذا لم يتم التحويل تلقائياً</button>
+    </form>
+  </div>
+  <script>
+    setTimeout(function () {
+      document.getElementById('redirectForm').submit();
+    }, 350);
+  </script>
+</body>
+</html>
