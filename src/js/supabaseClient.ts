@@ -2,17 +2,43 @@ import {createClient, type SupabaseClient} from '@supabase/supabase-js';
 import type {AdvancedCardOptions, PublicNetworkConfig, RedeemResult} from '../types/hotspot';
 
 const DEFAULT_SUPABASE_URL = 'https://cxnkbjxqrsvrvpprpwsi.supabase.co';
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+declare global {
+  interface Window {
+    __SMART_HOTSPOT_CONFIG__?: {
+      supabaseUrl?: string;
+      supabaseAnonKey?: string;
+    };
+  }
+}
+
+export function getPublicSupabaseConfig(): {url: string; anonKey: string} {
+  const runtimeCfg =
+    typeof window !== 'undefined' ? window.__SMART_HOTSPOT_CONFIG__ : undefined;
+  const url = (
+    import.meta.env.VITE_SUPABASE_URL ||
+    runtimeCfg?.supabaseUrl ||
+    DEFAULT_SUPABASE_URL
+  ).trim();
+  const anonKey = (
+    import.meta.env.VITE_SUPABASE_ANON_KEY ||
+    runtimeCfg?.supabaseAnonKey ||
+    ''
+  ).trim();
+  return {url, anonKey};
+}
+
+export const isSupabaseConfigured = Boolean(
+  getPublicSupabaseConfig().url && getPublicSupabaseConfig().anonKey,
+);
 
 let cachedClient: SupabaseClient | null = null;
 
 export function getSupabaseClient(): SupabaseClient | null {
-  if (!isSupabaseConfigured) return null;
+  const {url, anonKey} = getPublicSupabaseConfig();
+  if (!url || !anonKey) return null;
   if (!cachedClient) {
-    cachedClient = createClient(supabaseUrl, supabaseAnonKey, {
+    cachedClient = createClient(url, anonKey, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,

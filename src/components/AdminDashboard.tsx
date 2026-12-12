@@ -31,6 +31,7 @@ import {
   adminLoginNetwork,
   adminRegisterNetwork,
   adminUpdateNetwork,
+  buildRelativePortalUrl,
   getSystemMode,
 } from '../js/apiClient';
 import {STANDARD_SPEED_TIERS} from '../js/i18n';
@@ -386,7 +387,7 @@ export function AdminDashboard() {
 
   const subscriberUrl = useMemo(() => {
     if (typeof window === 'undefined' || !network) return '';
-    return `${window.location.origin}/?net=${encodeURIComponent(network.slug)}`;
+    return buildRelativePortalUrl(network.slug);
   }, [network]);
 
   const copyValue = async (id: string, val: string) => {
@@ -618,7 +619,7 @@ export function AdminDashboard() {
                 </button>
 
                 <a
-                  href={`/?net=${encodeURIComponent(network.slug)}`}
+                  href={`./index.html?net=${encodeURIComponent(network.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D4AF37]/30 bg-[#15151C] px-3.5 py-2 text-xs font-semibold text-[#F5F3EE] hover:border-[#D4AF37]"

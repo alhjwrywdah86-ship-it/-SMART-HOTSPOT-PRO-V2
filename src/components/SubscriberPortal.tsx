@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import {type FormEvent, useCallback, useEffect, useMemo, useState} from 'react';
 import {
+  buildRelativePortalUrl,
   fetchPublicNetwork,
   getQueryParam,
   getSystemMode,
@@ -59,8 +60,8 @@ import {QuickNavRail} from './QuickNavRail';
 import {SavedCardsModal} from './SavedCardsModal';
 import {WalletModal} from './WalletModal';
 
-const HERO_BACKDROP = '/src/assets/images/hero_network_obsidian_1797084499538.jpg';
-const AD_BACKDROP = '/src/assets/images/ad_banner_gold_1797084498820.jpg';
+const HERO_BACKDROP = './src/assets/images/hero_network_obsidian_1797084499538.jpg';
+const AD_BACKDROP = './src/assets/images/ad_banner_gold_1797084498820.jpg';
 
 export function SubscriberPortal() {
   const [lang, setLang] = useState<Language>(() => getStoredLanguage());
@@ -348,7 +349,7 @@ export function SubscriberPortal() {
 
   const portalShareUrl = useMemo(() => {
     if (typeof window === 'undefined' || !network) return '';
-    return `${window.location.origin}/?net=${encodeURIComponent(network.slug)}`;
+    return buildRelativePortalUrl(network.slug);
   }, [network]);
 
   const activeAdvSummary = useMemo(() => {
@@ -410,7 +411,7 @@ export function SubscriberPortal() {
               </p>
               <div className="pt-2">
                 <a
-                  href="/admin.html"
+                  href="./admin.html"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl gold-gradient-bg px-6 py-3 text-sm font-bold shadow-lg"
                 >
                   <Shield className="h-4 w-4" />

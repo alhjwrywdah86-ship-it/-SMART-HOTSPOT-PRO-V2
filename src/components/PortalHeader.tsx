@@ -57,7 +57,7 @@ export function PortalHeader({
         {/* Brand + Live Date/Time + Connection Status */}
         <div className="flex min-w-0 items-center gap-3">
           <a
-            href={page === 'admin' ? '/admin.html' : '/'}
+            href={page === 'admin' ? './admin.html' : './index.html'}
             className="font-display truncate text-base font-bold tracking-tight gold-gradient-text sm:text-lg"
           >
             {brandTitle || t.brandFallback}
@@ -94,7 +94,7 @@ export function PortalHeader({
 
           {page === 'portal' ? (
             <a
-              href="/admin.html"
+              href="./admin.html"
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg gold-gradient-bg px-3.5 py-1.5 text-xs font-bold transition-transform active:scale-[0.98] whitespace-nowrap"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -102,7 +102,7 @@ export function PortalHeader({
             </a>
           ) : (
             <a
-              href="/"
+              href="./index.html"
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg gold-gradient-bg px-3.5 py-1.5 text-xs font-bold transition-transform active:scale-[0.98] whitespace-nowrap"
             >
               <span>{t.subscriberPortal}</span>
