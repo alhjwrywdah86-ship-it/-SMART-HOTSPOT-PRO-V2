@@ -52,9 +52,11 @@ export function PortalHeader({
       : [];
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#D4AF37]/20 bg-[#070709]/92 backdrop-blur-md">
+    <header
+      className="no-print sticky top-0 z-40 border-b theme-border backdrop-blur-md"
+      style={{backgroundColor: 'color-mix(in srgb, var(--theme-bg) 90%, transparent)'}}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        {/* Brand + Live Date/Time + Connection Status */}
         <div className="flex min-w-0 items-center gap-3">
           <a
             href={page === 'admin' ? './admin.html' : './index.html'}
@@ -63,32 +65,31 @@ export function PortalHeader({
             {brandTitle || t.brandFallback}
           </a>
 
-          <span className="hidden h-4 w-px bg-[#D4AF37]/25 sm:inline-block" aria-hidden="true" />
+          <span className="hidden h-4 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
 
-          <div className="hidden items-center gap-2 text-xs text-[#C8C2B4] tabular-nums sm:flex">
+          <div className="hidden items-center gap-2 text-xs text-[#CBD5E1] tabular-nums sm:flex">
             <span>{dateText}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono-num text-[#F0CF6B]">{timeText}</span>
+            <span className="font-mono-num light-gold-text">{timeText}</span>
             <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 text-[#C8C2B4]">
+            <span className="inline-flex items-center gap-1 text-[#CBD5E1]">
               {mode === 'cloud' ? (
-                <Cloud className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <Cloud className="h-3.5 w-3.5 light-gold-text" />
               ) : (
-                <HardDrive className="h-3.5 w-3.5 text-[#C8C2B4]" />
+                <HardDrive className="h-3.5 w-3.5 text-[#CBD5E1]" />
               )}
               <span>{mode === 'cloud' ? t.cloudMode : t.localMode}</span>
             </span>
           </div>
         </div>
 
-        {/* Actions */}
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onToggleLang}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#D4AF37]/25 bg-[#131319] px-3 py-1.5 text-xs font-semibold text-[#F5F3EE] transition-colors hover:border-[#D4AF37]/60 whitespace-nowrap"
+            className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap"
           >
-            <Languages className="h-3.5 w-3.5 text-[#D4AF37]" />
+            <Languages className="h-3.5 w-3.5 light-gold-text" />
             <span>{t.languageLabel}</span>
           </button>
 
@@ -114,7 +115,7 @@ export function PortalHeader({
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={t.menu}
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#D4AF37]/25 bg-[#131319] text-[#F0CF6B] transition-colors hover:border-[#D4AF37]/60"
+              className="theme-btn-outline inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg light-gold-text"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -122,24 +123,25 @@ export function PortalHeader({
         </div>
       </div>
 
-      {/* Compact Mobile Date/Time & Connection Strip */}
-      <div className="flex items-center justify-between border-t border-[#D4AF37]/10 px-4 py-1 text-[11px] text-[#C8C2B4] tabular-nums sm:hidden">
+      <div className="flex items-center justify-between border-t theme-divider px-4 py-1 text-[11px] text-[#CBD5E1] tabular-nums sm:hidden">
         <span>
-          {dateText} · <span className="font-mono-num text-[#F0CF6B]">{timeText}</span>
+          {dateText} · <span className="font-mono-num light-gold-text">{timeText}</span>
         </span>
         <span className="inline-flex items-center gap-1">
           {mode === 'cloud' ? (
-            <Cloud className="h-3 w-3 text-[#D4AF37]" />
+            <Cloud className="h-3 w-3 light-gold-text" />
           ) : (
-            <HardDrive className="h-3 w-3 text-[#C8C2B4]" />
+            <HardDrive className="h-3 w-3 text-[#CBD5E1]" />
           )}
           <span>{mode === 'cloud' ? t.cloudMode : t.localMode}</span>
         </span>
       </div>
 
-      {/* Dropdown Quick Menu */}
       {menuOpen && page === 'portal' && (
-        <nav className="border-t border-[#D4AF37]/20 bg-[#0D0D11] px-4 py-3 sm:px-6">
+        <nav
+          className="border-t theme-border px-4 py-3 sm:px-6"
+          style={{backgroundColor: 'var(--theme-surface)'}}
+        >
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2">
             {navItems.map((item) => (
               <button
@@ -149,7 +151,7 @@ export function PortalHeader({
                   setMenuOpen(false);
                   onOpenSection?.(item.id);
                 }}
-                className="min-h-[40px] rounded-lg border border-[#D4AF37]/20 bg-[#15151C] px-3.5 py-2 text-xs font-medium text-[#F5F3EE] transition-colors hover:border-[#D4AF37]/50 hover:text-[#F0CF6B]"
+                className="theme-btn-outline min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-medium hover:light-gold-text"
               >
                 {item.label}
               </button>

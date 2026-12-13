@@ -35,16 +35,16 @@ export function SavedCardsModal({
       aria-modal="true"
     >
       <div className="luxury-surface-elevated flex max-h-[82vh] w-full max-w-md flex-col rounded-t-3xl sm:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-[#D4AF37]/20 px-5 py-4">
+        <div className="flex items-center justify-between border-b theme-border px-5 py-4">
           <div className="flex items-center gap-2">
-            <History className="h-5 w-5 text-[#D4AF37]" />
-            <h3 className="text-base font-bold text-[#F5F3EE]">{t.savedCardsTitle}</h3>
+            <History className="h-5 w-5 light-gold-text" />
+            <h3 className="text-base font-bold light-gold-text">{t.savedCardsTitle}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-[#D4AF37]/20 text-[#C8C2B4] hover:border-[#D4AF37]/60"
+            className="theme-btn-outline flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl"
           >
             <X className="h-4 w-4" />
           </button>
@@ -55,7 +55,7 @@ export function SavedCardsModal({
             <button
               type="button"
               onClick={onSaveCurrent}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-[#171720] px-4 py-2.5 text-xs font-bold text-[#F0CF6B] hover:border-[#D4AF37]"
+              className="theme-btn-outline flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold light-gold-text"
             >
               <BookmarkPlus className="h-4 w-4" />
               <span>
@@ -65,9 +65,9 @@ export function SavedCardsModal({
           )}
 
           {savedCards.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#8F897C]">{t.savedCardsEmpty}</p>
+            <p className="py-8 text-center text-sm text-[#94A3B8]">{t.savedCardsEmpty}</p>
           ) : (
-            <div className="divide-y divide-[#D4AF37]/15 rounded-xl border border-[#D4AF37]/20 bg-[#0F0F14]">
+            <div className="divide-y theme-divider rounded-xl border theme-border bg-[#080F1E]/80">
               {savedCards.map((c) => (
                 <div
                   key={c.cardNumber}
@@ -81,10 +81,10 @@ export function SavedCardsModal({
                     }}
                     className="min-w-0 flex-1 text-start"
                   >
-                    <div className="font-mono-num text-sm font-bold text-[#F0CF6B]">
+                    <div className="font-mono-num light-gold-text text-sm font-bold">
                       {c.cardNumber}
                     </div>
-                    <div className="mt-0.5 truncate text-xs text-[#C8C2B4]">
+                    <div className="mt-0.5 truncate text-xs text-[#CBD5E1]">
                       {[c.speedLabel, c.durationLabel].filter(Boolean).join(' · ') ||
                         new Date(c.savedAt).toLocaleDateString(lang === 'ar' ? 'ar-YE' : 'en-US')}
                     </div>
@@ -105,7 +105,7 @@ export function SavedCardsModal({
                       type="button"
                       onClick={() => onRemoveCard(c.cardNumber)}
                       aria-label={t.removeCard}
-                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-red-500/30 bg-red-950/30 text-red-300 hover:bg-red-900/40"
+                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-red-500/40 bg-red-950/35 text-red-300 hover:bg-red-900/45"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

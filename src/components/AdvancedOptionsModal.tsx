@@ -27,16 +27,16 @@ export function AdvancedOptionsModal({
       aria-modal="true"
     >
       <div className="luxury-surface-elevated flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-3xl sm:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-[#D4AF37]/20 px-5 py-4">
+        <div className="flex items-center justify-between border-b theme-border px-5 py-4">
           <div className="flex items-center gap-2">
-            <Sliders className="h-5 w-5 text-[#D4AF37]" />
-            <h3 className="text-base font-bold text-[#F5F3EE]">{t.advTitle}</h3>
+            <Sliders className="h-5 w-5 light-gold-text" />
+            <h3 className="text-base font-bold light-gold-text">{t.advTitle}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-[#D4AF37]/20 text-[#C8C2B4] hover:border-[#D4AF37]/60"
+            className="theme-btn-outline flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl"
           >
             <X className="h-4 w-4" />
           </button>
@@ -44,22 +44,22 @@ export function AdvancedOptionsModal({
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {/* 1. Disable Updates */}
-          <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#D4AF37]/20 bg-[#121218] p-4">
+          <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border theme-border bg-[#0A1328]/70 p-4">
             <div>
-              <div className="text-sm font-bold text-[#F5F3EE]">{t.advDisableUpdates}</div>
-              <div className="mt-0.5 text-xs text-[#C8C2B4]">{t.advDisableUpdatesDesc}</div>
+              <div className="text-sm font-bold text-[#F8FAFC]">{t.advDisableUpdates}</div>
+              <div className="mt-0.5 text-xs text-[#CBD5E1]">{t.advDisableUpdatesDesc}</div>
             </div>
             <input
               type="checkbox"
               checked={options.disableUpdates}
               onChange={(e) => onChange({...options, disableUpdates: e.target.checked})}
-              className="h-5 w-5 accent-[#D4AF37]"
+              className="h-5 w-5 accent-[var(--theme-border-hex)]"
             />
           </label>
 
           {/* 2. WhatsApp & Facebook Card */}
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#121218] p-4">
-            <label className="mb-2 block text-sm font-bold text-[#F5F3EE]">
+          <div className="rounded-xl border theme-border bg-[#0A1328]/70 p-4">
+            <label className="mb-2 block text-sm font-bold text-[#F8FAFC]">
               {t.advSocialLabel}
             </label>
             <select
@@ -70,7 +70,7 @@ export function AdvancedOptionsModal({
                   whatsappFacebookMode: e.target.value as AdvancedCardOptions['whatsappFacebookMode'],
                 })
               }
-              className="min-h-[44px] w-full rounded-xl border border-[#D4AF37]/25 bg-[#09090D] px-3 text-sm text-[#F5F3EE] outline-none focus:border-[#D4AF37]"
+              className="theme-input min-h-[44px] w-full rounded-xl px-3 text-sm"
             >
               <option value="normal">{t.advSocialNormal}</option>
               <option value="social_only">{t.advSocialOnly}</option>
@@ -78,8 +78,8 @@ export function AdvancedOptionsModal({
           </div>
 
           {/* 3. Number of Users */}
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#121218] p-4">
-            <label className="mb-2 block text-sm font-bold text-[#F5F3EE]">
+          <div className="rounded-xl border theme-border bg-[#0A1328]/70 p-4">
+            <label className="mb-2 block text-sm font-bold text-[#F8FAFC]">
               {t.advUsersLabel}
             </label>
             <select
@@ -90,7 +90,7 @@ export function AdvancedOptionsModal({
                   userCount: e.target.value as AdvancedCardOptions['userCount'],
                 })
               }
-              className="min-h-[44px] w-full rounded-xl border border-[#D4AF37]/25 bg-[#09090D] px-3 text-sm text-[#F5F3EE] outline-none focus:border-[#D4AF37]"
+              className="theme-input min-h-[44px] w-full rounded-xl px-3 text-sm"
             >
               <option value="default">{t.advUsersDefault}</option>
               <option value="1">{t.advUsers1}</option>
@@ -102,8 +102,8 @@ export function AdvancedOptionsModal({
           </div>
 
           {/* 4. Device Binding */}
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#121218] p-4">
-            <label className="mb-2 block text-sm font-bold text-[#F5F3EE]">
+          <div className="rounded-xl border theme-border bg-[#0A1328]/70 p-4">
+            <label className="mb-2 block text-sm font-bold text-[#F8FAFC]">
               {t.advDeviceLabel}
             </label>
             <select
@@ -114,7 +114,7 @@ export function AdvancedOptionsModal({
                   deviceBinding: e.target.value as AdvancedCardOptions['deviceBinding'],
                 })
               }
-              className="min-h-[44px] w-full rounded-xl border border-[#D4AF37]/25 bg-[#09090D] px-3 text-sm text-[#F5F3EE] outline-none focus:border-[#D4AF37]"
+              className="theme-input min-h-[44px] w-full rounded-xl px-3 text-sm"
             >
               <option value="none">{t.advDeviceNone}</option>
               <option value="bind">{t.advDeviceBind}</option>
@@ -123,8 +123,8 @@ export function AdvancedOptionsModal({
           </div>
 
           {/* 5. VPN for Gaming & Calls */}
-          <div className="rounded-xl border border-[#D4AF37]/20 bg-[#121218] p-4">
-            <label className="mb-2 block text-sm font-bold text-[#F5F3EE]">
+          <div className="rounded-xl border theme-border bg-[#0A1328]/70 p-4">
+            <label className="mb-2 block text-sm font-bold text-[#F8FAFC]">
               {t.advVpnLabel}
             </label>
             <select
@@ -135,7 +135,7 @@ export function AdvancedOptionsModal({
                   vpnMode: e.target.value as AdvancedCardOptions['vpnMode'],
                 })
               }
-              className="min-h-[44px] w-full rounded-xl border border-[#D4AF37]/25 bg-[#09090D] px-3 text-sm text-[#F5F3EE] outline-none focus:border-[#D4AF37]"
+              className="theme-input min-h-[44px] w-full rounded-xl px-3 text-sm"
             >
               <option value="gaming_calls">{t.advVpnEnable}</option>
               <option value="disable_all">{t.advVpnDisable}</option>
@@ -143,7 +143,7 @@ export function AdvancedOptionsModal({
           </div>
         </div>
 
-        <div className="border-t border-[#D4AF37]/20 px-5 py-4">
+        <div className="border-t theme-border px-5 py-4">
           <button
             type="button"
             onClick={onClose}

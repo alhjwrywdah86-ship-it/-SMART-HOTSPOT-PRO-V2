@@ -48,13 +48,13 @@ export class AppErrorBoundary extends Component<
       <div
         dir="rtl"
         lang="ar"
-        className="flex min-h-screen flex-col justify-between bg-[#070709] text-[#F5F3EE]"
+        className="flex min-h-screen flex-col justify-between bg-[#0A1120] text-[#F8FAFC]"
       >
         <main className="mx-auto flex w-full max-w-2xl flex-1 items-center justify-center px-4 py-10">
           <div className="luxury-surface-elevated w-full rounded-3xl p-6 sm:p-8">
             <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/40 bg-[#14141B]">
-                <AlertTriangle className="h-6 w-6 text-[#D4AF37]" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border theme-border bg-[#091122]">
+                <AlertTriangle className="h-6 w-6 light-gold-text" />
               </div>
               <div>
                 <h1 className="font-display text-lg font-bold gold-gradient-text sm:text-xl">

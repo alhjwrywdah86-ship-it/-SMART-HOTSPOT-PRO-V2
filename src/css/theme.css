@@ -1,16 +1,17 @@
 :root {
-  --obsidian-950: #070709;
-  --obsidian-900: #0d0d11;
-  --obsidian-850: #131319;
-  --obsidian-800: #191922;
-  --gold-200: #f6e3a1;
-  --gold-300: #f0cf6b;
-  --gold-400: #d4af37;
-  --gold-500: #b88f1d;
-  --gold-600: #8c6a10;
-  --ivory-100: #f5f3ee;
-  --ivory-300: #c8c2b4;
-  --ivory-500: #8f897c;
+  --theme-bg: #0a1120;
+  --theme-surface: #111b33;
+  --theme-surface-rgba: rgba(17, 27, 51, 0.92);
+  --theme-gold-light: #f7df8e;
+  --theme-gold-glow: rgba(247, 223, 142, 0.24);
+  --theme-border-hex: #3b82f6;
+  --theme-border-soft: rgba(59, 130, 246, 0.35);
+  --theme-border-strong: rgba(59, 130, 246, 0.68);
+  --theme-border-subtle: rgba(59, 130, 246, 0.2);
+
+  --ivory-100: #f8fafc;
+  --ivory-300: #cbd5e1;
+  --ivory-500: #94a3b8;
 }
 
 html {
@@ -19,9 +20,14 @@ html {
 }
 
 body {
-  background-color: var(--obsidian-950);
+  background-color: var(--theme-bg);
+  background-image:
+    radial-gradient(circle at 18% 12%, var(--theme-border-subtle), transparent 46%),
+    radial-gradient(circle at 82% 88%, var(--theme-gold-glow), transparent 44%);
+  background-attachment: fixed;
   color: var(--ivory-100);
   overflow-x: hidden;
+  transition: background-color 220ms ease;
 }
 
 .font-display {
@@ -34,52 +40,99 @@ body {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #f9e6a2 0%, #d4af37 50%, #a87e15 100%);
+  background: linear-gradient(135deg, #fff4cc 0%, var(--theme-gold-light) 52%, #e2b84b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.light-gold-text {
+  color: var(--theme-gold-light);
+}
+
 .gold-gradient-bg {
-  background: linear-gradient(135deg, #f3d578 0%, #d4af37 55%, #9f7714 100%);
-  color: #09090c;
+  background: linear-gradient(135deg, #fff1bd 0%, var(--theme-gold-light) 55%, #d9ac3e 100%);
+  color: #09101f;
+  border: 1px solid var(--theme-border-soft);
 }
 
 .gold-gradient-bg:hover {
-  background: linear-gradient(135deg, #f7df91 0%, #dfbc47 55%, #b38719 100%);
+  background: linear-gradient(135deg, #fff6d4 0%, #fae7a5 55%, #e6bc4e 100%);
+  border-color: var(--theme-border-strong);
 }
 
 .luxury-surface {
-  background: linear-gradient(180deg, rgba(22, 22, 29, 0.94) 0%, rgba(13, 13, 17, 0.98) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.16);
+  background: linear-gradient(180deg, var(--theme-surface-rgba) 0%, var(--theme-bg) 100%);
+  border: 1.5px solid var(--theme-border-soft);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+  transition: border-color 180ms ease, background 220ms ease;
 }
 
 .luxury-surface-elevated {
-  background: linear-gradient(180deg, rgba(26, 26, 35, 0.98) 0%, rgba(15, 15, 20, 0.99) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: linear-gradient(180deg, var(--theme-surface) 0%, var(--theme-bg) 100%);
+  border: 1.5px solid var(--theme-border-strong);
+  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.65);
+  transition: border-color 180ms ease, background 220ms ease;
+}
+
+.theme-border {
+  border-color: var(--theme-border-soft) !important;
+}
+
+.theme-border-strong {
+  border-color: var(--theme-border-strong) !important;
+}
+
+.theme-divider {
+  border-color: var(--theme-border-subtle) !important;
+}
+
+.theme-input {
+  background-color: rgba(7, 11, 22, 0.72);
+  border: 1.5px solid var(--theme-border-soft);
+  color: var(--ivory-100);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.theme-input:focus {
+  outline: none;
+  border-color: var(--theme-border-hex);
+  box-shadow: 0 0 0 2px var(--theme-border-subtle);
+}
+
+.theme-btn-outline {
+  background-color: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid var(--theme-border-soft);
+  color: var(--ivory-100);
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.theme-btn-outline:hover {
+  border-color: var(--theme-border-hex);
+  background-color: var(--theme-border-subtle);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle dark-gold scrollbar */
+/* Custom subtle themed scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0d;
+  background: var(--theme-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.28);
+  background: var(--theme-border-soft);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.5);
+  background: var(--theme-border-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,6 +149,7 @@ body {
 @media print {
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
   }
   .no-print {

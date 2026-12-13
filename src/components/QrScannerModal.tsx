@@ -194,24 +194,23 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
       aria-modal="true"
     >
       <div className="luxury-surface-elevated flex max-h-[90vh] w-full max-w-lg flex-col rounded-t-3xl sm:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-[#D4AF37]/20 px-5 py-4">
+        <div className="flex items-center justify-between border-b theme-border px-5 py-4">
           <div className="flex items-center gap-2">
-            <QrCode className="h-5 w-5 text-[#D4AF37]" />
-            <h3 className="text-base font-bold text-[#F5F3EE]">{t.qrModalTitle}</h3>
+            <QrCode className="h-5 w-5 light-gold-text" />
+            <h3 className="text-base font-bold light-gold-text">{t.qrModalTitle}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-[#D4AF37]/20 text-[#C8C2B4] hover:border-[#D4AF37]/60"
+            className="theme-btn-outline flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
-          {/* Camera Viewport */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/25 bg-[#070709] aspect-[4/3]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border theme-border bg-[#070B16]">
             <video
               ref={videoRef}
               playsInline
@@ -221,21 +220,18 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
             <canvas ref={canvasRef} className="hidden" />
             {!scanning && (
               <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-                <QrCode className="mb-3 h-12 w-12 text-[#D4AF37]/70" />
-                <p className="text-xs leading-relaxed text-[#C8C2B4]">{t.qrScanningHint}</p>
+                <QrCode className="light-gold-text mb-3 h-12 w-12 opacity-80" />
+                <p className="text-xs leading-relaxed text-[#CBD5E1]">{t.qrScanningHint}</p>
               </div>
             )}
           </div>
 
-          {/* Camera 1, Camera 2 & Upload Controls */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <button
               type="button"
               onClick={() => startCamera(1)}
               className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
-                activeCam === 1
-                  ? 'gold-gradient-bg'
-                  : 'border border-[#D4AF37]/30 bg-[#15151C] text-[#F0CF6B] hover:border-[#D4AF37]'
+                activeCam === 1 ? 'gold-gradient-bg' : 'theme-btn-outline light-gold-text'
               }`}
             >
               <Camera className="h-4 w-4" />
@@ -246,17 +242,15 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
               type="button"
               onClick={() => startCamera(2)}
               className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
-                activeCam === 2
-                  ? 'gold-gradient-bg'
-                  : 'border border-[#D4AF37]/30 bg-[#15151C] text-[#F0CF6B] hover:border-[#D4AF37]'
+                activeCam === 2 ? 'gold-gradient-bg' : 'theme-btn-outline light-gold-text'
               }`}
             >
               <Camera className="h-4 w-4" />
               <span>{t.qrStartCam2}</span>
             </button>
 
-            <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4AF37]/30 bg-[#15151C] px-3 py-2 text-xs font-bold text-[#F5F3EE] hover:border-[#D4AF37]">
-              <ImagePlus className="h-4 w-4 text-[#D4AF37]" />
+            <label className="theme-btn-outline inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold">
+              <ImagePlus className="h-4 w-4 light-gold-text" />
               <span>{t.qrUploadImage}</span>
               <input
                 type="file"
@@ -271,7 +265,7 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
             <button
               type="button"
               onClick={stopCamera}
-              className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-red-500/40 bg-red-950/30 text-xs font-semibold text-red-200 hover:bg-red-900/40"
+              className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-red-500/40 bg-red-950/35 text-xs font-semibold text-red-200 hover:bg-red-900/45"
             >
               <Square className="h-3.5 w-3.5" />
               <span>{t.qrStopCam}</span>
@@ -284,10 +278,9 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
             </div>
           )}
 
-          {/* Quick link / code input */}
-          <div className="border-t border-[#D4AF37]/15 pt-4">
-            <label className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#C8C2B4]">
-              <Link2 className="h-3.5 w-3.5 text-[#D4AF37]" />
+          <div className="border-t theme-divider pt-4">
+            <label className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#CBD5E1]">
+              <Link2 className="h-3.5 w-3.5 light-gold-text" />
               <span>{t.qrManualInputLabel}</span>
             </label>
             <div className="flex gap-2">
@@ -296,7 +289,7 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
                 value={manualInput}
                 onChange={(e) => setManualInput(e.target.value)}
                 placeholder={t.qrManualInputPlaceholder}
-                className="min-h-[44px] flex-1 rounded-xl border border-[#D4AF37]/25 bg-[#0B0B0F] px-3.5 text-xs text-[#F5F3EE] outline-none focus:border-[#D4AF37]"
+                className="theme-input min-h-[44px] flex-1 rounded-xl px-3.5 text-xs"
               />
               <button
                 type="button"

@@ -1,9 +1,28 @@
 export type Language = 'ar' | 'en';
 
+export type BorderPreset = 'blue' | 'red' | 'custom';
+
+export interface NetworkThemeConfig {
+  bgColor: string;
+  surfaceColor: string;
+  lightGoldColor: string;
+  borderPreset: BorderPreset;
+  borderColor: string;
+}
+
+export const DEFAULT_NETWORK_THEME: NetworkThemeConfig = {
+  bgColor: '#0A1120',       // Deep Navy default
+  surfaceColor: '#111B33',  // Elevated Navy card surface
+  lightGoldColor: '#F7DF8E',// Luminous Light Gold
+  borderPreset: 'blue',     // Electric Blue borders by default
+  borderColor: '#3B82F6',
+};
+
 export interface WalletOption {
   id: string;
   name: string;
   code: string;
+  icon?: string; // icon key (e.g. 'wallet', 'landmark', 'smartphone', 'credit-card') or image URL/base64
   steps: string[];
   note?: string;
 }
@@ -40,11 +59,16 @@ export interface PublicNetworkConfig {
   tagline: string;
   welcomeMessage: string;
   religiousCard: string;
+  continueTitle?: string;
+  continueMessage?: string;
   supportPhone: string;
+  supportHours?: string;
+  supportMessage?: string;
   logoUrl: string;
   promoBannerText: string;
   promoBannerUrl: string;
   unifiedWalletCode: string;
+  theme?: NetworkThemeConfig;
   wallets: WalletOption[];
   packages: InternetPackage[];
   posLocations: PosLocation[];

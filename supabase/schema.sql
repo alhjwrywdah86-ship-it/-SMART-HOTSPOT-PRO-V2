@@ -14,11 +14,16 @@ create table if not exists public.networks (
   tagline text default '',
   welcome_message text default '',
   religious_card text default '',
+  continue_title text default '',
+  continue_message text default '',
   support_phone text default '',
+  support_hours text default '',
+  support_message text default '',
   logo_url text default '',
   promo_banner_text text default '',
   promo_banner_url text default '',
   unified_wallet_code text default '',
+  theme jsonb not null default '{"bgColor":"#0A1120","surfaceColor":"#111B33","lightGoldColor":"#F7DF8E","borderPreset":"blue","borderColor":"#3B82F6"}'::jsonb,
   wallets jsonb not null default '[]'::jsonb,
   packages jsonb not null default '[]'::jsonb,
   pos_locations jsonb not null default '[]'::jsonb,
@@ -117,8 +122,10 @@ declare
 begin
   select
     id, slug, name, tagline, welcome_message, religious_card,
-    support_phone, logo_url, promo_banner_text, promo_banner_url,
-    unified_wallet_code, wallets, packages, pos_locations, instructions,
+    continue_title, continue_message,
+    support_phone, support_hours, support_message,
+    logo_url, promo_banner_text, promo_banner_url,
+    unified_wallet_code, theme, wallets, packages, pos_locations, instructions,
     mikrotik_host, created_at, updated_at
   into v_network
   from public.networks

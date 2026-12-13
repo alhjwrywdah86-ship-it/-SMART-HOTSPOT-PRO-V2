@@ -4,12 +4,14 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import express, {NextFunction, Request, Response} from 'express';
 import {createServer as createViteServer} from 'vite';
-import type {
-  AdvancedCardOptions,
-  HotspotCard,
-  NetworkStats,
-  PublicNetworkConfig,
-  SalesLog,
+import {
+  DEFAULT_NETWORK_THEME,
+  type AdvancedCardOptions,
+  type HotspotCard,
+  type NetworkStats,
+  type NetworkThemeConfig,
+  type PublicNetworkConfig,
+  type SalesLog,
 } from './src/types/hotspot.ts';
 
 dotenv.config();
@@ -133,6 +135,34 @@ function isSafeExternalLink(value: unknown): boolean {
   const trimmed = value.trim();
   if (!trimmed) return true;
   return /^https?:\/\//i.test(trimmed);
+}
+
+const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
+
+function sanitizeTheme(
+  incoming?: Partial<NetworkThemeConfig> | null,
+  fallback?: NetworkThemeConfig,
+): NetworkThemeConfig {
+  const base = fallback || DEFAULT_NETWORK_THEME;
+  const preset =
+    incoming?.borderPreset === 'blue' ||
+    incoming?.borderPreset === 'red' ||
+    incoming?.borderPreset === 'custom'
+      ? incoming.borderPreset
+      : base.borderPreset;
+  return {
+    bgColor: HEX_COLOR_REGEX.test(incoming?.bgColor || '') ? String(incoming?.bgColor) : base.bgColor,
+    surfaceColor: HEX_COLOR_REGEX.test(incoming?.surfaceColor || '')
+      ? String(incoming?.surfaceColor)
+      : base.surfaceColor,
+    lightGoldColor: HEX_COLOR_REGEX.test(incoming?.lightGoldColor || '')
+      ? String(incoming?.lightGoldColor)
+      : base.lightGoldColor,
+    borderPreset: preset,
+    borderColor: HEX_COLOR_REGEX.test(incoming?.borderColor || '')
+      ? String(incoming?.borderColor)
+      : base.borderColor,
+  };
 }
 
 function toPublicNetwork(net: StoredNetwork): PublicNetworkConfig {
@@ -411,11 +441,16 @@ async function startServer() {
       tagline: '',
       welcomeMessage: '',
       religiousCard: '',
+      continueTitle: '',
+      continueMessage: '',
       supportPhone: '',
+      supportHours: '',
+      supportMessage: '',
       logoUrl: '',
       promoBannerText: '',
       promoBannerUrl: '',
       unifiedWalletCode: '',
+      theme: {...DEFAULT_NETWORK_THEME},
       wallets: [],
       packages: [],
       posLocations: [],
@@ -555,10 +590,26 @@ async function startServer() {
         typeof body.religiousCard === 'string'
           ? body.religiousCard.trim().slice(0, 400)
           : current.religiousCard,
+      continueTitle:
+        typeof body.continueTitle === 'string'
+          ? body.continueTitle.trim().slice(0, 120)
+          : current.continueTitle || '',
+      continueMessage:
+        typeof body.continueMessage === 'string'
+          ? body.continueMessage.trim().slice(0, 300)
+          : current.continueMessage || '',
       supportPhone:
         typeof body.supportPhone === 'string'
           ? body.supportPhone.trim().slice(0, 40)
           : current.supportPhone,
+      supportHours:
+        typeof body.supportHours === 'string'
+          ? body.supportHours.trim().slice(0, 120)
+          : current.supportHours || '',
+      supportMessage:
+        typeof body.supportMessage === 'string'
+          ? body.supportMessage.trim().slice(0, 300)
+          : current.supportMessage || '',
       logoUrl:
         typeof body.logoUrl === 'string' ? body.logoUrl.trim() : current.logoUrl,
       promoBannerText:
@@ -573,6 +624,9 @@ async function startServer() {
         typeof body.unifiedWalletCode === 'string'
           ? body.unifiedWalletCode.trim().slice(0, 60)
           : current.unifiedWalletCode,
+      theme: body.theme
+        ? sanitizeTheme(body.theme, current.theme || DEFAULT_NETWORK_THEME)
+        : current.theme || DEFAULT_NETWORK_THEME,
       mikrotikHost:
         typeof body.mikrotikHost === 'string'
           ? body.mikrotikHost.trim().slice(0, 120)
