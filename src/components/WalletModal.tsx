@@ -43,8 +43,8 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
               <Wallet className="h-5 w-5 light-gold-text" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-[#071024]">{t.walletModalTitle}</h3>
-              <p className="text-xs font-semibold text-[#1E293B]">{t.walletModalSubtitle}</p>
+              <h3 className="light-gold-text text-base font-extrabold">{t.walletModalTitle}</h3>
+              <p className="text-xs font-medium text-[#CBD5E1]">{t.walletModalSubtitle}</p>
             </div>
           </div>
           <button
@@ -59,17 +59,17 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {unifiedCode && (
-            <div className="gold-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
+            <div className="gold-option-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
               <div>
-                <div className="text-xs font-bold text-[#1E293B]">{t.unifiedCodeLabel}</div>
-                <div className="font-mono-num text-xl font-extrabold text-[#071024]">
+                <div className="text-xs font-semibold text-[#CBD5E1]">{t.unifiedCodeLabel}</div>
+                <div className="font-mono-num light-gold-text mt-0.5 text-xl font-extrabold">
                   {unifiedCode}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => copyValue('unified', unifiedCode)}
-                className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold light-gold-text"
+                className="gold-gradient-bg inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold"
               >
                 {copiedId === 'unified' ? (
                   <>
@@ -93,14 +93,14 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
               {wallets.map((w) => {
                 const isExpanded = expandedId === w.id;
                 return (
-                  <div key={w.id} className="gold-card rounded-2xl p-4">
+                  <div key={w.id} className="gold-option-card rounded-2xl p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex min-w-0 flex-1 items-center gap-3">
                         <WalletIconBadge icon={w.icon} name={w.name} />
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-extrabold text-[#071024]">{w.name}</div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1E293B]">
-                            <span className="font-mono-num rounded-md bg-[#071024] px-2 py-0.5 font-bold light-gold-text">
+                          <div className="text-sm font-extrabold text-[#F8FAFC]">{w.name}</div>
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#CBD5E1]">
+                            <span className="font-mono-num gold-inner-dark rounded-md px-2 py-0.5 font-bold light-gold-text">
                               {w.code}
                             </span>
                             {w.note && <span className="truncate">{w.note}</span>}
@@ -112,7 +112,7 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
                         <button
                           type="button"
                           onClick={() => copyValue(w.id, w.code)}
-                          className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold light-gold-text"
+                          className="gold-gradient-bg inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold"
                         >
                           {copiedId === w.id ? (
                             <>
@@ -130,7 +130,7 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
                         <button
                           type="button"
                           onClick={() => setExpandedId(isExpanded ? null : w.id)}
-                          className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold text-[#F8FAFC]"
+                          className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold text-[#F8FAFC]"
                         >
                           <span>{isExpanded ? t.hideStepsBtn : t.stepsBtn}</span>
                           {isExpanded ? (

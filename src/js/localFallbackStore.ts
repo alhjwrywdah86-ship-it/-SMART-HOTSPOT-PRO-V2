@@ -53,15 +53,32 @@ async function digestPassword(password: string, salt: string): Promise<string> {
   return `f_${(acc >>> 0).toString(16)}`;
 }
 
+function isDemoTenant(net: LocalStoredNetwork): boolean {
+  return net.slug.toLowerCase() === 'demo_net' || net.ownerEmail === 'demo@hotspot.local';
+}
+
 function loadLocalStore(): LocalTenantStore {
   try {
     const raw = localStorage.getItem(LOCAL_STORE_KEY);
     if (!raw) return {networks: [], cards: [], logs: []};
     const parsed = JSON.parse(raw) as Partial<LocalTenantStore>;
+    const rawNetworks = Array.isArray(parsed.networks) ? parsed.networks : [];
+    // Purge any legacy hardcoded seed network entries if left in browser cache
+    const cleanedNetworks = rawNetworks.filter((n) => !/اليماني|yamani/i.test(n.name || ''));
+    const validIds = new Set(cleanedNetworks.map((n) => n.id));
+    const cleanedCards = (Array.isArray(parsed.cards) ? parsed.cards : []).filter((c) =>
+      validIds.has(c.networkId),
+    );
+    const cleanedLogs = (Array.isArray(parsed.logs) ? parsed.logs : []).filter((l) =>
+      validIds.has(l.networkId),
+    );
+    if (cleanedNetworks.length !== rawNetworks.length) {
+      saveLocalStore({networks: cleanedNetworks, cards: cleanedCards, logs: cleanedLogs});
+    }
     return {
-      networks: Array.isArray(parsed.networks) ? parsed.networks : [],
-      cards: Array.isArray(parsed.cards) ? parsed.cards : [],
-      logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+      networks: cleanedNetworks,
+      cards: cleanedCards,
+      logs: cleanedLogs,
     };
   } catch {
     return {networks: [], cards: [], logs: []};
@@ -91,13 +108,15 @@ function requireMemorySession(token: string): string {
 
 export function localListPublicNetworks() {
   const store = loadLocalStore();
-  return store.networks.map((n) => ({
-    slug: n.slug,
-    name: n.name,
-    tagline: n.tagline,
-    logoUrl: n.logoUrl,
-    updatedAt: n.updatedAt,
-  }));
+  return store.networks
+    .filter((n) => !isDemoTenant(n))
+    .map((n) => ({
+      slug: n.slug,
+      name: n.name,
+      tagline: n.tagline,
+      logoUrl: n.logoUrl,
+      updatedAt: n.updatedAt,
+    }));
 }
 
 export function localFetchPublicNetwork(slug?: string): PublicNetworkConfig | null {
@@ -109,10 +128,11 @@ export function localFetchPublicNetwork(slug?: string): PublicNetworkConfig | nu
     );
     return found ? toPublic(found) : null;
   }
-  const latest = [...store.networks].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-  )[0];
-  return latest ? toPublic(latest) : null;
+  const realNetworks = store.networks.filter((n) => !isDemoTenant(n));
+  if (realNetworks.length === 1) {
+    return toPublic(realNetworks[0]);
+  }
+  return null;
 }
 
 export function localRedeemCard(params: {
@@ -491,10 +511,10 @@ export function localMirrorPublicNetwork(net: PublicNetworkConfig): void {
 
 export function localResetOrSeedDefaultNetwork(
   patch: Partial<PublicNetworkConfig>,
-  targetSlug?: string,
+  targetSlug = 'demo_net',
 ): PublicNetworkConfig {
   const store = loadLocalStore();
-  const slug = (targetSlug || store.networks[0]?.slug || 'demo_net').toLowerCase();
+  const slug = targetSlug.toLowerCase();
   const idx = store.networks.findIndex((n) => n.slug.toLowerCase() === slug);
   const nowIso = new Date().toISOString();
 
@@ -539,5 +559,20 @@ export function localResetOrSeedDefaultNetwork(
   store.networks.push(newNet);
   saveLocalStore(store);
   return toPublic(newNet);
+}
+
+export function localClearTrialNetwork(targetSlug = 'demo_net'): void {
+  const slug = targetSlug.toLowerCase();
+  const store = loadLocalStore();
+  const demoIds = new Set(
+    store.networks
+      .filter((n) => n.slug.toLowerCase() === slug && isDemoTenant(n))
+      .map((n) => n.id),
+  );
+  if (demoIds.size === 0) return;
+  store.networks = store.networks.filter((n) => !demoIds.has(n.id));
+  store.cards = store.cards.filter((c) => !demoIds.has(c.networkId));
+  store.logs = store.logs.filter((l) => !demoIds.has(l.networkId));
+  saveLocalStore(store);
 }
 

@@ -11,11 +11,11 @@ export interface NetworkThemeConfig {
 }
 
 export const DEFAULT_NETWORK_THEME: NetworkThemeConfig = {
-  bgColor: '#0B152B',       // Attractive Deep Royal Navy background
-  surfaceColor: '#122142',  // Elevated Navy surface
-  lightGoldColor: '#FACC15',// Bright luminous Gold for cards, buttons & titles
-  borderPreset: 'blue',     // Prominent Blue borders by default
-  borderColor: '#2563EB',
+  bgColor: '#0A1120',       // Eye-friendly Deep Midnight Navy background
+  surfaceColor: '#111D38',  // Elevated Navy card surface
+  lightGoldColor: '#E5B84B',// Refined Warm Satin Gold (balanced & comfortable on the eyes)
+  borderPreset: 'blue',     // Crisp Blue borders by default
+  borderColor: '#3B82F6',
 };
 
 export interface WalletOption {

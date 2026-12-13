@@ -224,16 +224,18 @@ async function startServer() {
     });
   });
 
-  // Public: list available tenant network summaries (slug + name only, no secrets/cards)
+  // Public: list available tenant network summaries (strictly excludes demo preview)
   app.get('/api/public/networks', (_req, res) => {
     const store = ensureStore();
-    const list = store.networks.map((n) => ({
-      slug: n.slug,
-      name: n.name,
-      tagline: n.tagline,
-      logoUrl: n.logoUrl,
-      updatedAt: n.updatedAt,
-    }));
+    const list = store.networks
+      .filter((n) => n.slug.toLowerCase() !== 'demo_net' && n.ownerEmail !== 'demo@hotspot.local')
+      .map((n) => ({
+        slug: n.slug,
+        name: n.name,
+        tagline: n.tagline,
+        logoUrl: n.logoUrl,
+        updatedAt: n.updatedAt,
+      }));
     res.json({networks: list});
   });
 
@@ -245,10 +247,13 @@ async function startServer() {
     let found: StoredNetwork | undefined;
     if (slug) {
       found = store.networks.find((n) => n.slug.toLowerCase() === slug);
-    } else if (store.networks.length > 0) {
-      found = [...store.networks].sort(
-        (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-      )[0];
+    } else {
+      const realNetworks = store.networks.filter(
+        (n) => n.slug.toLowerCase() !== 'demo_net' && n.ownerEmail !== 'demo@hotspot.local',
+      );
+      if (realNetworks.length === 1) {
+        found = realNetworks[0];
+      }
     }
 
     if (!found) {
@@ -259,7 +264,31 @@ async function startServer() {
     res.json({found: true, network: toPublicNetwork(found)});
   });
 
-  // Public: launch or reset editable trial/default network ONLY when empty or targeting demo_net
+  // Public: delete/clear trial preview network cleanly (returns system to fresh default state)
+  app.delete('/api/public/trial-default', (req, res) => {
+    const requestedSlug =
+      typeof req.query.slug === 'string' && SLUG_REGEX.test(req.query.slug.trim())
+        ? req.query.slug.trim().toLowerCase()
+        : 'demo_net';
+
+    if (requestedSlug !== 'demo_net') {
+      res.status(403).json({error: 'TRIAL_CLEAR_ONLY_FOR_DEMO'});
+      return;
+    }
+
+    const store = ensureStore();
+    const demoTargets = store.networks.filter(
+      (n) => n.slug.toLowerCase() === 'demo_net' && n.ownerEmail === 'demo@hotspot.local',
+    );
+    const demoIds = new Set(demoTargets.map((n) => n.id));
+    store.networks = store.networks.filter((n) => !demoIds.has(n.id));
+    store.cards = store.cards.filter((c) => !demoIds.has(c.networkId));
+    store.logs = store.logs.filter((l) => !demoIds.has(l.networkId));
+    saveStore(store);
+    res.json({ok: true});
+  });
+
+  // Public: launch or reset editable trial/default preview ONLY when empty or targeting demo_net
   app.post('/api/public/trial-default', (req, res) => {
     const body = req.body as {patch?: Partial<PublicNetworkConfig>; slug?: unknown};
     const requestedSlug =
@@ -268,7 +297,7 @@ async function startServer() {
         : 'demo_net';
 
     const store = ensureStore();
-    if (store.networks.length > 0 && requestedSlug !== 'demo_net') {
+    if (requestedSlug !== 'demo_net') {
       res.status(403).json({error: 'TRIAL_RESET_ONLY_FOR_DEMO'});
       return;
     }

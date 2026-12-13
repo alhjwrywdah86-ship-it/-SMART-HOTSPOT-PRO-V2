@@ -1,15 +1,15 @@
 :root {
-  --theme-bg: #0b152b;
-  --theme-surface: #122142;
-  --theme-surface-rgba: rgba(18, 33, 66, 0.94);
-  --theme-gold-light: #facc15;
-  --theme-gold-hi: #fef08a;
-  --theme-gold-deep: #eab308;
-  --theme-gold-glow: rgba(250, 204, 21, 0.45);
-  --theme-border-hex: #2563eb;
-  --theme-border-soft: rgba(37, 99, 235, 0.72);
-  --theme-border-strong: rgba(37, 99, 235, 0.95);
-  --theme-border-subtle: rgba(37, 99, 235, 0.28);
+  --theme-bg: #0a1120;
+  --theme-surface: #111d38;
+  --theme-surface-rgba: rgba(17, 29, 56, 0.94);
+  --theme-gold-light: #e5b84b;
+  --theme-gold-hi: #f5dc86;
+  --theme-gold-deep: #b9891f;
+  --theme-gold-glow: rgba(229, 184, 75, 0.36);
+  --theme-border-hex: #3b82f6;
+  --theme-border-soft: rgba(59, 130, 246, 0.72);
+  --theme-border-strong: rgba(59, 130, 246, 0.95);
+  --theme-border-subtle: rgba(59, 130, 246, 0.28);
 
   --ivory-100: #f8fafc;
   --ivory-300: #cbd5e1;
@@ -26,7 +26,7 @@ body {
   background-color: var(--theme-bg);
   background-image:
     radial-gradient(circle at 15% 10%, var(--theme-border-subtle), transparent 44%),
-    radial-gradient(circle at 85% 88%, rgba(250, 204, 21, 0.16), transparent 46%);
+    radial-gradient(circle at 85% 88%, rgba(229, 184, 75, 0.1), transparent 48%);
   background-attachment: fixed;
   color: var(--ivory-100);
   overflow-x: hidden;
@@ -43,7 +43,7 @@ body {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #fffbeb 0%, var(--theme-gold-hi) 45%, var(--theme-gold-light) 100%);
+  background: linear-gradient(135deg, #fffbeb 0%, var(--theme-gold-hi) 48%, var(--theme-gold-light) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -53,52 +53,80 @@ body {
   color: var(--theme-gold-hi);
 }
 
-/* Primary Bright Gold Button */
+/* Refined Metallic Champagne-Gold Primary Action Button */
 .gold-gradient-bg {
   background: linear-gradient(135deg, var(--theme-gold-hi) 0%, var(--theme-gold-light) 55%, var(--theme-gold-deep) 100%);
   color: var(--ink-navy);
-  border: 2px solid var(--theme-border-hex);
+  border: 1.5px solid var(--theme-border-hex);
   box-shadow: 0 6px 18px -6px var(--theme-gold-glow);
   transition: transform 150ms ease, filter 150ms ease, border-color 150ms ease;
 }
 
 .gold-gradient-bg:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.05);
   border-color: var(--theme-border-strong);
 }
 
-/* Bright Gold Card Surface with Prominent Blue/Red/Custom Border */
+/* Eye-Friendly Satin Gold-Infused Dark Card with Crisp Blue/Red/Custom Border */
 .gold-card {
-  background: linear-gradient(150deg, var(--theme-gold-hi) 0%, var(--theme-gold-light) 58%, var(--theme-gold-deep) 100%);
-  color: var(--ink-navy);
-  border: 2.5px solid var(--theme-border-hex);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--theme-gold-light) 15%, var(--theme-surface)) 0%,
+    var(--theme-surface-rgba) 46%,
+    color-mix(in srgb, var(--theme-bg) 96%, #050914) 100%
+  );
+  color: var(--ivory-100);
+  border: 2px solid var(--theme-border-hex);
   box-shadow:
-    0 12px 30px -10px rgba(0, 0, 0, 0.55),
-    0 0 22px -6px var(--theme-gold-glow);
+    inset 0 1px 0 color-mix(in srgb, var(--theme-gold-hi) 32%, transparent),
+    0 12px 30px -12px rgba(0, 0, 0, 0.62),
+    0 0 16px -8px var(--theme-gold-glow);
   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
-/* Glowing Gold Footer Card */
-.gold-glow-footer {
-  background: linear-gradient(135deg, var(--theme-gold-hi) 0%, var(--theme-gold-light) 50%, var(--theme-gold-deep) 100%);
-  color: var(--ink-navy);
-  border: 2.5px solid var(--theme-border-hex);
+/* Interactive Option Sub-Card (Packages, Wallets, Saved Cards) */
+.gold-option-card {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--theme-gold-light) 20%, var(--theme-surface)) 0%,
+    var(--theme-surface) 58%,
+    var(--theme-bg) 100%
+  );
+  color: var(--ivory-100);
+  border: 2px solid var(--theme-border-hex);
   box-shadow:
-    0 0 30px var(--theme-gold-glow),
-    0 10px 26px -8px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 color-mix(in srgb, var(--theme-gold-hi) 38%, transparent),
+    0 10px 24px -12px rgba(0, 0, 0, 0.58);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
-/* Dark Navy Card Surface with Prominent Blue/Red/Custom Border */
+.gold-option-card:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--theme-gold-hi) 50%, transparent),
+    0 12px 26px -10px var(--theme-gold-glow);
+}
+
+/* Signature Glowing Gold Footer Plaque */
+.gold-glow-footer {
+  background: linear-gradient(135deg, var(--theme-gold-hi) 0%, var(--theme-gold-light) 52%, var(--theme-gold-deep) 100%);
+  color: var(--ink-navy);
+  border: 2px solid var(--theme-border-hex);
+  box-shadow:
+    0 0 28px -4px var(--theme-gold-glow),
+    0 10px 26px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Dark Navy Card Surface with Crisp Blue/Red/Custom Border */
 .luxury-surface {
   background: linear-gradient(180deg, var(--theme-surface-rgba) 0%, var(--theme-bg) 100%);
-  border: 2px solid var(--theme-border-soft);
+  border: 1.5px solid var(--theme-border-soft);
   box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
   transition: border-color 180ms ease, background 220ms ease;
 }
 
 .luxury-surface-elevated {
   background: linear-gradient(180deg, var(--theme-surface) 0%, var(--theme-bg) 100%);
-  border: 2.5px solid var(--theme-border-hex);
+  border: 2px solid var(--theme-border-hex);
   box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
   transition: border-color 180ms ease, background 220ms ease;
 }
@@ -115,10 +143,10 @@ body {
   border-color: var(--theme-border-subtle) !important;
 }
 
-/* High-contrast input inside either dark or gold cards */
+/* High-contrast input inside dark or gold-trimmed cards */
 .theme-input {
-  background-color: #091224;
-  border: 2px solid var(--theme-border-hex);
+  background-color: #070e1d;
+  border: 1.5px solid var(--theme-border-soft);
   color: #f8fafc;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -129,23 +157,23 @@ body {
   box-shadow: 0 0 0 3px var(--theme-border-subtle);
 }
 
-/* Outlined button with prominent border */
+/* Outlined button with crisp border */
 .theme-btn-outline {
-  background-color: #0b162c;
-  border: 2px solid var(--theme-border-hex);
+  background-color: #0a1428;
+  border: 1.5px solid var(--theme-border-hex);
   color: #f8fafc;
   transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
 .theme-btn-outline:hover {
-  background-color: #13254a;
+  background-color: #132242;
 }
 
-/* Secondary dark-navy pill/panel inside a bright gold card */
+/* Subtle recessed well inside cards */
 .gold-inner-dark {
-  background-color: #091226;
+  background-color: rgba(7, 13, 27, 0.72);
   color: #f8fafc;
-  border: 2px solid var(--theme-border-hex);
+  border: 1.5px solid var(--theme-border-soft);
 }
 
 .tabular-nums {

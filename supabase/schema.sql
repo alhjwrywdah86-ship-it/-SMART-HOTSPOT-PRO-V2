@@ -23,7 +23,7 @@ create table if not exists public.networks (
   promo_banner_text text default '',
   promo_banner_url text default '',
   unified_wallet_code text default '',
-  theme jsonb not null default '{"bgColor":"#0A1120","surfaceColor":"#111B33","lightGoldColor":"#F7DF8E","borderPreset":"blue","borderColor":"#3B82F6"}'::jsonb,
+  theme jsonb not null default '{"bgColor":"#0A1120","surfaceColor":"#111D38","lightGoldColor":"#E5B84B","borderPreset":"blue","borderColor":"#3B82F6"}'::jsonb,
   wallets jsonb not null default '[]'::jsonb,
   packages jsonb not null default '[]'::jsonb,
   pos_locations jsonb not null default '[]'::jsonb,

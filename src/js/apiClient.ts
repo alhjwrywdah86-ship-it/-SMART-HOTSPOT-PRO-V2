@@ -15,6 +15,7 @@ import {
   localAdminLogin,
   localAdminRegister,
   localAdminUpdateNetwork,
+  localClearTrialNetwork,
   localFetchPublicNetwork,
   localListPublicNetworks,
   localMirrorPublicNetwork,
@@ -171,6 +172,19 @@ export async function seedOrResetTrialDefaultNetwork(
     }
   }
   return localResetOrSeedDefaultNetwork(patch, slug);
+}
+
+export async function clearTrialPreviewNetwork(slug = 'demo_net'): Promise<void> {
+  if (await isExpressBackendAvailable()) {
+    try {
+      await fetch(`./api/public/trial-default?slug=${encodeURIComponent(slug)}`, {
+        method: 'DELETE',
+      });
+    } catch {
+      // ignore and still clean local mirror
+    }
+  }
+  localClearTrialNetwork(slug);
 }
 
 export async function redeemHotspotCard(params: {

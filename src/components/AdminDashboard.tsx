@@ -45,7 +45,7 @@ import {
   getSystemMode,
 } from '../js/apiClient';
 import {STANDARD_SPEED_TIERS} from '../js/i18n';
-import {buildDefaultTemplatePatch} from '../js/starterTemplate';
+import {buildCleanResetPatch, buildDefaultTemplatePatch} from '../js/starterTemplate';
 import {getStoredLanguage, setStoredLanguage} from '../js/storage';
 import {applyThemeToDocument, resolveEffectiveTheme} from '../js/themeManager';
 import {
@@ -77,17 +77,17 @@ type AdminTab =
   | 'integrations';
 
 const BG_PRESETS = [
-  {id: 'royal-navy', labelAr: 'كحلي ملكي (افتراضي)', labelEn: 'Royal Navy (Default)', bg: '#0B152B', surface: '#122142'},
+  {id: 'royal-navy', labelAr: 'كحلي داكن مريح (افتراضي)', labelEn: 'Deep Navy (Default)', bg: '#0A1120', surface: '#111D38'},
   {id: 'charcoal', labelAr: 'فحمي أنيق', labelEn: 'Charcoal Slate', bg: '#111827', surface: '#1E293B'},
   {id: 'indigo', labelAr: 'نيلي ليلي', labelEn: 'Midnight Indigo', bg: '#13112E', surface: '#1F1B4B'},
   {id: 'obsidian', labelAr: 'داكن عميق', labelEn: 'Deep Dark', bg: '#070B16', surface: '#10182C'},
 ];
 
 const GOLD_PRESETS = [
-  {id: 'bright-gold', labelAr: 'ذهبي ناصع (افتراضي)', labelEn: 'Bright Gold (Default)', hex: '#FACC15'},
-  {id: 'luminous', labelAr: 'ذهبي مشرق ساطع', labelEn: 'Luminous Gold', hex: '#FDE047'},
-  {id: 'amber-gold', labelAr: 'ذهبي دافئ غني', labelEn: 'Rich Amber Gold', hex: '#F59E0B'},
-  {id: 'champagne', labelAr: 'ذهبي فاتح ناعم', labelEn: 'Soft Light Gold', hex: '#F7DF8E'},
+  {id: 'satin-gold', labelAr: 'ذهبي دافئ مريح (افتراضي)', labelEn: 'Warm Satin Gold (Default)', hex: '#E5B84B'},
+  {id: 'luminous', labelAr: 'ذهبي فاتح مشرق', labelEn: 'Luminous Light Gold', hex: '#F0D27A'},
+  {id: 'amber-gold', labelAr: 'ذهبي غني متوازن', labelEn: 'Rich Amber Gold', hex: '#D49B2A'},
+  {id: 'champagne', labelAr: 'ذهبي شامبين ناعم', labelEn: 'Soft Champagne Gold', hex: '#E6C973'},
 ];
 
 export function AdminDashboard() {
@@ -150,6 +150,7 @@ export function AdminDashboard() {
   const [editingPkgId, setEditingPkgId] = useState<string | null>(null);
   const [pkgName, setPkgName] = useState('');
   const [pkgSpeed, setPkgSpeed] = useState(STANDARD_SPEED_TIERS[3].ar);
+  const [pkgCustomSpeedMode, setPkgCustomSpeedMode] = useState(false);
   const [pkgDuration, setPkgDuration] = useState('');
   const [pkgPrice, setPkgPrice] = useState(200);
   const [pkgCurrency, setPkgCurrency] = useState('ريال');
@@ -325,15 +326,24 @@ export function AdminDashboard() {
     });
   };
 
-  const confirmResetToDefault = async () => {
+  const confirmResetToDefault = async (resetMode: 'theme_only' | 'clean_all') => {
     if (!network || !token) return;
-    const defaults = buildDefaultTemplatePatch(isAr);
     setResetConfirmOpen(false);
-    await handleSaveNetwork(defaults);
+    if (resetMode === 'theme_only') {
+      await handleSaveNetwork({theme: {...DEFAULT_NETWORK_THEME}});
+      showToast(
+        isAr
+          ? 'تمت استعادة الألوان والحواف الافتراضية المريحة للعين بنجاح'
+          : 'Default eye-friendly colors & borders restored',
+      );
+      return;
+    }
+
+    await handleSaveNetwork(buildCleanResetPatch());
     showToast(
       isAr
-        ? 'تمت استعادة الألوان والبيانات للوضع الافتراضي بنجاح'
-        : 'Theme & default starter data restored',
+        ? 'تم تفريغ المحتوى وإعادة البوابة للوضع الافتراضي النظيف بنجاح'
+        : 'Portal data cleared and restored to clean default state',
     );
   };
 
@@ -348,8 +358,8 @@ export function AdminDashboard() {
       ...effectiveTheme,
       ...patch,
     };
-    if (patch.borderPreset === 'blue') merged.borderColor = '#2563EB';
-    else if (patch.borderPreset === 'red') merged.borderColor = '#DC2626';
+    if (patch.borderPreset === 'blue') merged.borderColor = '#3B82F6';
+    else if (patch.borderPreset === 'red') merged.borderColor = '#EF4444';
     setNetwork({...network, theme: merged});
   };
 
@@ -364,7 +374,15 @@ export function AdminDashboard() {
   };
 
   const handleSaveWalletDraft = async () => {
-    if (!network || !walletName.trim() || !walletCode.trim()) return;
+    if (!network) return;
+    if (!walletName.trim() || !walletCode.trim()) {
+      showToast(
+        isAr
+          ? 'يرجى كتابة اسم المحفظة والكود الخاص بها أولاً'
+          : 'Please enter both wallet name and merchant code',
+      );
+      return;
+    }
     const steps = walletSteps
       .split('\n')
       .map((s) => s.trim())
@@ -411,6 +429,7 @@ export function AdminDashboard() {
     setEditingPkgId(null);
     setPkgName('');
     setPkgSpeed(STANDARD_SPEED_TIERS[3].ar);
+    setPkgCustomSpeedMode(false);
     setPkgDuration('');
     setPkgPrice(200);
     setPkgCurrency('ريال');
@@ -419,11 +438,19 @@ export function AdminDashboard() {
   };
 
   const handleSavePkgDraft = async () => {
-    if (!network || !pkgName.trim() || !pkgDuration.trim()) return;
+    if (!network) return;
+    if (!pkgName.trim() || !pkgDuration.trim() || !pkgSpeed.trim()) {
+      showToast(
+        isAr
+          ? 'يرجى إدخال اسم الباقة والسرعة والمدة أولاً'
+          : 'Please enter package name, speed, and duration',
+      );
+      return;
+    }
     const entry: InternetPackage = {
       id: editingPkgId || crypto.randomUUID(),
       name: pkgName.trim(),
-      speedLabel: pkgSpeed,
+      speedLabel: pkgSpeed.trim(),
       durationLabel: pkgDuration.trim(),
       price: Number(pkgPrice) || 0,
       currency: pkgCurrency.trim() || 'ريال',
@@ -439,9 +466,13 @@ export function AdminDashboard() {
   };
 
   const startEditPkg = (p: InternetPackage) => {
+    const isStandardSpeed = STANDARD_SPEED_TIERS.some(
+      (s) => s.ar === p.speedLabel || s.en === p.speedLabel,
+    );
     setEditingPkgId(p.id);
     setPkgName(p.name);
     setPkgSpeed(p.speedLabel);
+    setPkgCustomSpeedMode(!isStandardSpeed);
     setPkgDuration(p.durationLabel);
     setPkgPrice(p.price);
     setPkgCurrency(p.currency);
@@ -459,7 +490,11 @@ export function AdminDashboard() {
   };
 
   const handleSavePosDraft = async () => {
-    if (!network || !posName.trim()) return;
+    if (!network) return;
+    if (!posName.trim()) {
+      showToast(isAr ? 'يرجى إدخال اسم نقطة البيع أولاً' : 'Please enter point of sale name');
+      return;
+    }
     const entry: PosLocation = {
       id: editingPosId || crypto.randomUUID(),
       name: posName.trim(),
@@ -491,7 +526,11 @@ export function AdminDashboard() {
   };
 
   const handleSaveGuideDraft = async () => {
-    if (!network || !guideQ.trim() || !guideA.trim()) return;
+    if (!network) return;
+    if (!guideQ.trim() || !guideA.trim()) {
+      showToast(isAr ? 'يرجى إدخال السؤال والشرح أولاً' : 'Please enter question and answer');
+      return;
+    }
     const entry: GuideItem = {
       id: editingGuideId || crypto.randomUUID(),
       question: guideQ.trim(),
@@ -723,7 +762,7 @@ export function AdminDashboard() {
                     required
                     value={authSlug}
                     onChange={(e) => setAuthSlug(e.target.value.replace(/[^a-zA-Z0-9_-]/g, ''))}
-                    placeholder="alnoor_net"
+                    placeholder="my_network"
                     className="theme-input font-mono-num light-gold-text min-h-[46px] w-full rounded-xl px-3.5 text-sm"
                   />
                 </div>
@@ -813,14 +852,14 @@ export function AdminDashboard() {
             {/* Console Sub-bar */}
             <div className="gold-card flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4">
               <div>
-                <div className="flex items-center gap-2 text-base font-extrabold text-[#071024]">
+                <div className="flex items-center gap-2 text-base font-extrabold light-gold-text">
                   <span>{network.name}</span>
-                  <span className="opacity-50">·</span>
-                  <span className="font-mono-num rounded-md bg-[#071024] px-2 py-0.5 text-xs light-gold-text">
+                  <span className="text-[#CBD5E1]/60">·</span>
+                  <span className="font-mono-num rounded-md border theme-border bg-[#070E1D] px-2 py-0.5 text-xs light-gold-text">
                     ?net={network.slug}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-semibold text-[#1E293B]">{ownerEmail}</div>
+                <div className="mt-1 text-xs font-semibold text-[#CBD5E1]">{ownerEmail}</div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -905,15 +944,15 @@ export function AdminDashboard() {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                   <div className="gold-card rounded-2xl p-5">
-                    <div className="text-xs font-bold text-[#1E293B]">
+                    <div className="text-xs font-bold text-[#CBD5E1]">
                       {isAr ? 'إجمالي الكروت' : 'Total Cards'}
                     </div>
-                    <div className="font-mono-num mt-2 text-3xl font-extrabold text-[#071024]">
+                    <div className="font-mono-num mt-2 text-3xl font-extrabold light-gold-text">
                       {stats.totalCards}
                     </div>
                   </div>
                   <div className="gold-card rounded-2xl p-5">
-                    <div className="text-xs font-bold text-[#1E293B]">
+                    <div className="text-xs font-bold text-[#CBD5E1]">
                       {isAr ? 'الكروت المتاحة' : 'Available Cards'}
                     </div>
                     <div className="font-mono-num gold-inner-dark mt-2 inline-block rounded-xl px-3 py-1 text-2xl font-extrabold text-emerald-400">
@@ -921,15 +960,15 @@ export function AdminDashboard() {
                     </div>
                   </div>
                   <div className="gold-card rounded-2xl p-5">
-                    <div className="text-xs font-bold text-[#1E293B]">
+                    <div className="text-xs font-bold text-[#CBD5E1]">
                       {isAr ? 'الكروت المستخدمة' : 'Used Cards'}
                     </div>
-                    <div className="font-mono-num mt-2 text-3xl font-extrabold text-[#071024]">
+                    <div className="font-mono-num mt-2 text-3xl font-extrabold text-[#F8FAFC]">
                       {stats.usedCards}
                     </div>
                   </div>
                   <div className="gold-card rounded-2xl p-5">
-                    <div className="text-xs font-bold text-[#1E293B]">
+                    <div className="text-xs font-bold text-[#CBD5E1]">
                       {isAr ? 'إجمالي المبيعات' : 'Total Sales'}
                     </div>
                     <div className="font-mono-num gold-inner-dark light-gold-text mt-2 inline-block rounded-xl px-3 py-1 text-xl font-extrabold">
@@ -940,10 +979,10 @@ export function AdminDashboard() {
 
                 <div className="gold-card flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
                   <div className="min-w-0">
-                    <div className="text-xs font-extrabold text-[#1E293B]">
+                    <div className="text-xs font-extrabold text-[#CBD5E1]">
                       {isAr ? 'رابط بوابة المشترك الخاصة بشبكتك' : 'Your Tenant Subscriber Portal Link'}
                     </div>
-                    <div className="font-mono-num mt-1 truncate text-sm font-bold text-[#071024]">
+                    <div className="font-mono-num mt-1 truncate text-sm font-bold light-gold-text">
                       {subscriberUrl}
                     </div>
                   </div>
@@ -1078,7 +1117,7 @@ export function AdminDashboard() {
                               }
                               className={`flex flex-col items-start gap-2 rounded-xl border-2 p-3 text-start text-xs transition-all ${
                                 selected
-                                  ? 'gold-card font-extrabold'
+                                  ? 'gold-option-card light-gold-text font-extrabold'
                                   : 'theme-border bg-[#080F1E]/70 text-[#E2E8F0] hover:bg-white/5'
                               }`}
                             >
@@ -1147,7 +1186,7 @@ export function AdminDashboard() {
                               onClick={() => updateThemeField({lightGoldColor: g.hex})}
                               className={`flex items-center gap-2 rounded-xl border-2 p-3 text-start text-xs ${
                                 selected
-                                  ? 'gold-card font-extrabold'
+                                  ? 'gold-option-card light-gold-text font-extrabold'
                                   : 'theme-border bg-[#080F1E]/70 text-[#E2E8F0] hover:bg-white/5'
                               }`}
                             >
@@ -1185,8 +1224,8 @@ export function AdminDashboard() {
                       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                         {(
                           [
-                            {id: 'blue', labelAr: 'حواف زرقاء (Blue)', labelEn: 'Blue Borders', hex: '#2563EB'},
-                            {id: 'red', labelAr: 'حواف حمراء (Red)', labelEn: 'Red Borders', hex: '#DC2626'},
+                            {id: 'blue', labelAr: 'حواف زرقاء (Blue)', labelEn: 'Blue Borders', hex: '#3B82F6'},
+                            {id: 'red', labelAr: 'حواف حمراء (Red)', labelEn: 'Red Borders', hex: '#EF4444'},
                             {id: 'custom', labelAr: 'لون حواف مخصّص', labelEn: 'Custom Border Color', hex: effectiveTheme.borderColor},
                           ] as Array<{id: BorderPreset; labelAr: string; labelEn: string; hex: string}>
                         ).map((opt) => {
@@ -1203,7 +1242,7 @@ export function AdminDashboard() {
                               }
                               className={`flex items-center gap-2.5 rounded-xl border-2 p-3.5 text-xs font-extrabold ${
                                 active
-                                  ? 'gold-card'
+                                  ? 'gold-option-card light-gold-text'
                                   : 'theme-border bg-[#080F1E]/70 text-[#E2E8F0] hover:bg-white/5'
                               }`}
                             >
@@ -1239,20 +1278,20 @@ export function AdminDashboard() {
                     </div>
                   </div>
 
-                  {/* Live Bright Gold + Border Preview */}
+                  {/* Live Card & Border Preview */}
                   <div className="luxury-surface-elevated flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
                     <div className="space-y-4">
                       <div className="text-xs font-bold light-gold-text">
-                        {isAr ? 'معاينة فورية لشكل البطاقات الذهبية والحواف' : 'Live Bright Gold & Border Preview'}
+                        {isAr ? 'معاينة فورية لشكل البطاقات المريحة والحواف' : 'Live Card & Border Preview'}
                       </div>
 
                       <div className="gold-card rounded-2xl p-5 space-y-3.5">
                         <div>
-                          <div className="font-display text-lg font-extrabold text-[#071024]">
+                          <div className="font-display text-lg font-extrabold light-gold-text">
                             {network.name}
                           </div>
-                          <p className="mt-0.5 text-xs font-bold text-[#1E293B]">
-                            {network.tagline || (isAr ? 'بطاقة ذهبية ناصعة بحواف بارزة' : 'Bright Gold card with bold border')}
+                          <p className="mt-0.5 text-xs font-semibold text-[#CBD5E1]">
+                            {network.tagline || (isAr ? 'بطاقة متوازنة بإطلالة ذهبية ناعمة وحواف بارزة' : 'Balanced satin-gold card with bold border')}
                           </p>
                         </div>
 
@@ -1273,7 +1312,7 @@ export function AdminDashboard() {
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
-                            className="gold-inner-dark light-gold-text min-h-[42px] rounded-xl text-xs font-extrabold"
+                            className="gold-gradient-bg min-h-[42px] rounded-xl text-xs font-extrabold"
                           >
                             {isAr ? 'دخول بالكرت' : 'Card Login'}
                           </button>
@@ -1385,10 +1424,10 @@ export function AdminDashboard() {
                 <div className="gold-card space-y-4 rounded-2xl p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-lg font-extrabold text-[#071024]">
+                      <h2 className="text-lg font-extrabold light-gold-text">
                         {isAr ? 'المحافظ وشراء الكروت' : 'Wallets & Card Purchases'}
                       </h2>
-                      <p className="mt-0.5 text-xs font-bold text-[#1E293B]">
+                      <p className="mt-0.5 text-xs font-bold text-[#CBD5E1]">
                         {isAr ? 'عدد المحافظ المدعومة تلقائياً:' : 'Supported Wallets Count:'}{' '}
                         <span className="font-mono-num gold-inner-dark light-gold-text ms-1 inline-block rounded-lg px-2.5 py-0.5 font-extrabold">
                           {network.wallets.length}
@@ -1399,7 +1438,7 @@ export function AdminDashboard() {
                       type="button"
                       disabled={saving}
                       onClick={() => void handleSaveNetwork()}
-                      className="gold-inner-dark light-gold-text inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 text-xs font-extrabold"
+                      className="gold-gradient-bg inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 text-xs font-extrabold"
                     >
                       <Save className="h-4 w-4" />
                       <span>{isAr ? 'حفظ الكود الموحد' : 'Save Unified Code'}</span>
@@ -1407,7 +1446,7 @@ export function AdminDashboard() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-extrabold text-[#071024]">
+                    <label className="mb-1.5 block text-xs font-extrabold text-[#CBD5E1]">
                       {isAr ? 'كود الشبكة الموحد' : 'Unified Network Code'}
                     </label>
                     <input
@@ -1416,7 +1455,7 @@ export function AdminDashboard() {
                       onChange={(e) =>
                         setNetwork({...network, unifiedWalletCode: e.target.value})
                       }
-                      placeholder="100200"
+                      placeholder="000000"
                       className="theme-input font-mono-num light-gold-text min-h-[46px] w-full max-w-xs rounded-xl px-3.5 text-sm font-extrabold"
                     />
                   </div>
@@ -1554,13 +1593,13 @@ export function AdminDashboard() {
                         <div className="flex min-w-0 flex-1 items-center gap-3">
                           <WalletIconBadge icon={w.icon} name={w.name} />
                           <div className="min-w-0">
-                            <div className="text-sm font-extrabold text-[#071024]">
+                            <div className="text-sm font-extrabold light-gold-text">
                               {w.name} ·{' '}
                               <span className="font-mono-num gold-inner-dark light-gold-text rounded-md px-2 py-0.5 text-xs">
                                 {w.code}
                               </span>
                             </div>
-                            <div className="mt-1 text-xs font-semibold text-[#1E293B]">
+                            <div className="mt-1 text-xs font-semibold text-[#CBD5E1]">
                               {w.steps.length} {isAr ? 'خطوات شراء' : 'steps'}
                               {w.note ? ` · ${w.note}` : ''}
                             </div>
@@ -1647,17 +1686,39 @@ export function AdminDashboard() {
                       placeholder={isAr ? 'اسم الباقة (مثال: باقة يومية)' : 'Package Name'}
                       className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
-                    <select
-                      value={pkgSpeed}
-                      onChange={(e) => setPkgSpeed(e.target.value)}
-                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
-                    >
-                      {STANDARD_SPEED_TIERS.map((s) => (
-                        <option key={s.id} value={isAr ? s.ar : s.en}>
-                          {isAr ? s.ar : s.en}
+                    <div className="space-y-2">
+                      <select
+                        value={pkgCustomSpeedMode ? '__custom__' : pkgSpeed}
+                        onChange={(e) => {
+                          if (e.target.value === '__custom__') {
+                            setPkgCustomSpeedMode(true);
+                            setPkgSpeed('');
+                          } else {
+                            setPkgCustomSpeedMode(false);
+                            setPkgSpeed(e.target.value);
+                          }
+                        }}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3 text-xs"
+                      >
+                        {STANDARD_SPEED_TIERS.map((s) => (
+                          <option key={s.id} value={isAr ? s.ar : s.en}>
+                            {isAr ? s.ar : s.en}
+                          </option>
+                        ))}
+                        <option value="__custom__">
+                          {isAr ? 'سرعة مخصصة...' : 'Custom speed...'}
                         </option>
-                      ))}
-                    </select>
+                      </select>
+                      {pkgCustomSpeedMode && (
+                        <input
+                          type="text"
+                          value={pkgSpeed}
+                          onChange={(e) => setPkgSpeed(e.target.value)}
+                          placeholder={isAr ? 'اكتب السرعة المخصصة (مثال: 6 ميجا)' : 'Enter custom speed'}
+                          className="theme-input min-h-[40px] w-full rounded-xl px-3 text-xs"
+                        />
+                      )}
+                    </div>
                     <input
                       type="text"
                       value={pkgDuration}
@@ -1737,8 +1798,8 @@ export function AdminDashboard() {
                             </span>
                           )}
                           <div>
-                            <div className="text-sm font-extrabold text-[#071024]">{p.name}</div>
-                            <div className="mt-0.5 font-semibold text-[#1E293B]">
+                            <div className="text-sm font-extrabold light-gold-text">{p.name}</div>
+                            <div className="mt-0.5 font-semibold text-[#CBD5E1]">
                               {p.speedLabel} · {p.durationLabel} ·{' '}
                               <span className="font-mono-num gold-inner-dark light-gold-text rounded-md px-2 py-0.5 font-bold">
                                 {p.price} {p.currency}
@@ -1858,8 +1919,8 @@ export function AdminDashboard() {
                         className="gold-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 text-xs"
                       >
                         <div>
-                          <div className="text-sm font-extrabold text-[#071024]">{pos.name}</div>
-                          <div className="mt-0.5 font-semibold text-[#1E293B]">
+                          <div className="text-sm font-extrabold light-gold-text">{pos.name}</div>
+                          <div className="mt-0.5 font-semibold text-[#CBD5E1]">
                             {[pos.area, pos.hours, pos.phone].filter(Boolean).join(' · ')}
                           </div>
                         </div>
@@ -2129,8 +2190,8 @@ export function AdminDashboard() {
                         className="gold-card flex items-start justify-between gap-3 rounded-2xl p-4 text-xs"
                       >
                         <div>
-                          <div className="font-extrabold text-[#071024]">{g.question}</div>
-                          <div className="mt-1 font-semibold text-[#1E293B]">{g.answer}</div>
+                          <div className="font-extrabold light-gold-text">{g.question}</div>
+                          <div className="mt-1 font-semibold text-[#CBD5E1]">{g.answer}</div>
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
                           <button
@@ -2166,11 +2227,38 @@ export function AdminDashboard() {
                   onSubmit={handleGenerateBatch}
                   className="luxury-surface space-y-4 rounded-2xl p-6"
                 >
-                  <h2 className="light-gold-text text-lg font-bold">
-                    {isAr
-                      ? 'توليد دفعة كروت رقمية (من 1 إلى 500 كرت)'
-                      : 'Generate Numeric Voucher Batch (1–500)'}
-                  </h2>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="light-gold-text text-lg font-bold">
+                      {isAr
+                        ? 'توليد دفعة كروت رقمية (من 1 إلى 500 كرت)'
+                        : 'Generate Numeric Voucher Batch (1–500)'}
+                    </h2>
+
+                    {network.packages.length > 0 && (
+                      <select
+                        defaultValue=""
+                        onChange={(e) => {
+                          const selectedPkg = network.packages.find((p) => p.id === e.target.value);
+                          if (!selectedPkg) return;
+                          setGenSpeed(selectedPkg.speedLabel);
+                          setGenDuration(selectedPkg.durationLabel);
+                          setGenPrice(selectedPkg.price);
+                          setGenCurrency(selectedPkg.currency);
+                          setGenBatchName(selectedPkg.name);
+                        }}
+                        className="theme-input min-h-[40px] rounded-xl px-3 text-xs font-semibold light-gold-text"
+                      >
+                        <option value="">
+                          {isAr ? 'تعبئة تلقائية من باقات الشبكة...' : 'Quick-fill from packages...'}
+                        </option>
+                        {network.packages.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name} ({p.price} {p.currency})
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </div>
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <div>
@@ -2499,25 +2587,41 @@ export function AdminDashboard() {
 
             <p className="text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
               {isAr
-                ? 'سيتم استعادة الألوان والخلفيات والحواف الافتراضية (كحلي ملكي + بطاقات ذهبية ناصعة + حواف زرقاء بارزة) وإعادة تعبئة البيانات التجريبية الافتراضية للمحافظ والباقات ونقاط البيع والدعم والإرشادات. ستبقى كروتك المولدة كما هي.'
-                : 'This restores the default theme (Royal Navy + Bright Gold cards + Blue Borders) and default starter data for wallets, packages, POS, support, and guide. Your generated voucher cards remain intact.'}
+                ? 'اختر نوع الاستعادة المطلوبة: استعادة الألوان والحواف الافتراضية فقط، أو تفريغ جميع البيانات المخصصة (المحافظ والباقات ونقاط البيع والإرشادات) والعودة لبوابة نظيفة جاهزة لبيانات شبكتك. ستبقى كروتك المولدة وحسابك كما هي.'
+                : 'Choose reset scope: restore default eye-friendly colors & borders only, or wipe all customized wallets, packages, POS, and guide content back to a clean default portal. Your voucher cards and owner account remain intact.'}
             </p>
 
-            <div className="mt-6 flex flex-wrap justify-end gap-2.5">
+            <div className="mt-6 flex flex-col gap-2.5">
               <button
                 type="button"
-                onClick={() => setResetConfirmOpen(false)}
-                className="theme-btn-outline min-h-[42px] rounded-xl px-4 text-xs font-semibold"
+                onClick={() => void confirmResetToDefault('theme_only')}
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-extrabold"
               >
-                {isAr ? 'إلغاء' : 'Cancel'}
+                <Palette className="h-3.5 w-3.5" />
+                <span>
+                  {isAr
+                    ? 'استعادة الألوان والحواف الافتراضية فقط'
+                    : 'Restore Default Colors & Borders Only'}
+                </span>
               </button>
               <button
                 type="button"
-                onClick={() => void confirmResetToDefault()}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-bold"
+                onClick={() => void confirmResetToDefault('clean_all')}
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl border-2 border-red-500/80 bg-red-950/75 px-4 text-xs font-bold text-red-100 hover:bg-red-900/90"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>{isAr ? 'نعم، استعادة الافتراضي' : 'Yes, Reset to Default'}</span>
+                <span>
+                  {isAr
+                    ? 'تفريغ البيانات والعودة للوضع الافتراضي النظيف'
+                    : 'Clear Content & Reset to Clean Default'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setResetConfirmOpen(false)}
+                className="theme-btn-outline min-h-[40px] w-full rounded-xl px-4 text-xs font-semibold"
+              >
+                {isAr ? 'إلغاء' : 'Cancel'}
               </button>
             </div>
           </div>

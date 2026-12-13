@@ -196,8 +196,8 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
       <div className="luxury-surface-elevated flex max-h-[90vh] w-full max-w-lg flex-col rounded-t-3xl sm:rounded-2xl">
         <div className="gold-card flex items-center justify-between rounded-t-3xl border-b-2 theme-border-strong px-5 py-4 sm:rounded-t-2xl">
           <div className="flex items-center gap-2">
-            <QrCode className="h-5 w-5 text-[#071024]" />
-            <h3 className="text-base font-extrabold text-[#071024]">{t.qrModalTitle}</h3>
+            <QrCode className="h-5 w-5 light-gold-text" />
+            <h3 className="light-gold-text text-base font-extrabold">{t.qrModalTitle}</h3>
           </div>
           <button
             type="button"

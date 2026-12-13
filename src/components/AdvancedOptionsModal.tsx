@@ -29,8 +29,8 @@ export function AdvancedOptionsModal({
       <div className="luxury-surface-elevated flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-3xl sm:rounded-2xl">
         <div className="gold-card flex items-center justify-between rounded-t-3xl border-b-2 theme-border-strong px-5 py-4 sm:rounded-t-2xl">
           <div className="flex items-center gap-2">
-            <Sliders className="h-5 w-5 text-[#071024]" />
-            <h3 className="text-base font-extrabold text-[#071024]">{t.advTitle}</h3>
+            <Sliders className="h-5 w-5 light-gold-text" />
+            <h3 className="light-gold-text text-base font-extrabold">{t.advTitle}</h3>
           </div>
           <button
             type="button"
@@ -44,22 +44,22 @@ export function AdvancedOptionsModal({
 
         <div className="flex-1 space-y-3.5 overflow-y-auto p-5">
           {/* 1. Disable Updates */}
-          <label className="gold-card flex cursor-pointer items-center justify-between gap-4 rounded-2xl p-4">
+          <label className="gold-option-card flex cursor-pointer items-center justify-between gap-4 rounded-2xl p-4">
             <div>
-              <div className="text-sm font-extrabold text-[#071024]">{t.advDisableUpdates}</div>
-              <div className="mt-0.5 text-xs font-semibold text-[#1E293B]">{t.advDisableUpdatesDesc}</div>
+              <div className="light-gold-text text-sm font-extrabold">{t.advDisableUpdates}</div>
+              <div className="mt-0.5 text-xs font-medium text-[#CBD5E1]">{t.advDisableUpdatesDesc}</div>
             </div>
             <input
               type="checkbox"
               checked={options.disableUpdates}
               onChange={(e) => onChange({...options, disableUpdates: e.target.checked})}
-              className="h-5 w-5 accent-[var(--theme-border-hex)]"
+              className="h-5 w-5 accent-[var(--theme-gold-light)]"
             />
           </label>
 
           {/* 2. WhatsApp & Facebook Card */}
-          <div className="gold-card rounded-2xl p-4">
-            <label className="mb-2 block text-sm font-extrabold text-[#071024]">
+          <div className="gold-option-card rounded-2xl p-4">
+            <label className="light-gold-text mb-2 block text-sm font-extrabold">
               {t.advSocialLabel}
             </label>
             <select
@@ -78,8 +78,8 @@ export function AdvancedOptionsModal({
           </div>
 
           {/* 3. Number of Users */}
-          <div className="gold-card rounded-2xl p-4">
-            <label className="mb-2 block text-sm font-extrabold text-[#071024]">
+          <div className="gold-option-card rounded-2xl p-4">
+            <label className="light-gold-text mb-2 block text-sm font-extrabold">
               {t.advUsersLabel}
             </label>
             <select
@@ -102,8 +102,8 @@ export function AdvancedOptionsModal({
           </div>
 
           {/* 4. Device Binding */}
-          <div className="gold-card rounded-2xl p-4">
-            <label className="mb-2 block text-sm font-extrabold text-[#071024]">
+          <div className="gold-option-card rounded-2xl p-4">
+            <label className="light-gold-text mb-2 block text-sm font-extrabold">
               {t.advDeviceLabel}
             </label>
             <select
@@ -123,8 +123,8 @@ export function AdvancedOptionsModal({
           </div>
 
           {/* 5. VPN for Gaming & Calls */}
-          <div className="gold-card rounded-2xl p-4">
-            <label className="mb-2 block text-sm font-extrabold text-[#071024]">
+          <div className="gold-option-card rounded-2xl p-4">
+            <label className="light-gold-text mb-2 block text-sm font-extrabold">
               {t.advVpnLabel}
             </label>
             <select

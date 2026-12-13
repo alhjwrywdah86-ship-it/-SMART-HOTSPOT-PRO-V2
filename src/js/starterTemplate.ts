@@ -4,6 +4,36 @@ import {
   type PublicNetworkConfig,
 } from '../types/hotspot';
 
+/**
+ * Clean empty reset patch — clears all sample/custom content back to a
+ * fresh commercial multi-tenant state with the default eye-friendly theme.
+ */
+export function buildCleanResetPatch(): Partial<PublicNetworkConfig> {
+  return {
+    tagline: '',
+    welcomeMessage: '',
+    religiousCard: '',
+    continueTitle: '',
+    continueMessage: '',
+    supportPhone: '',
+    supportHours: '',
+    supportMessage: '',
+    promoBannerText: '',
+    promoBannerUrl: '',
+    unifiedWalletCode: '',
+    theme: {...DEFAULT_NETWORK_THEME},
+    wallets: [],
+    packages: [],
+    posLocations: [],
+    instructions: [],
+  };
+}
+
+/**
+ * Neutral commercial preview template (used ONLY when explicitly launching
+ * an isolated sandbox preview or when an owner asks to load sample blocks).
+ * Contains zero hardcoded real-world network names or phone numbers.
+ */
 export function buildDefaultTemplatePatch(
   isAr: boolean,
 ): Partial<PublicNetworkConfig> {
@@ -12,121 +42,102 @@ export function buildDefaultTemplatePatch(
       ? 'إنترنت فائق السرعة واستقرار عالي على مدار الساعة'
       : 'High-Speed Reliable Wi-Fi Around the Clock',
     welcomeMessage: isAr
-      ? 'أهلاً بك في بوابة شبكتنا. أدخل رقم الكرت أو اشترِ كرتك عبر المحافظ الإلكترونية فوراً.'
-      : 'Welcome to our network portal. Enter your voucher or buy instantly via e-wallets.',
+      ? 'أهلاً بك في بوابة شبكتك. أدخل رقم الكرت أو اشترِ كرتك عبر المحافظ الإلكترونية فوراً.'
+      : 'Welcome to your network portal. Enter your voucher or purchase via e-wallets.',
     religiousCard:
       '﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾ — اللهم بارك لنا في أوقاتنا وأعمالنا.',
     continueTitle: isAr ? 'أكمل من حيث توقفت' : 'Continue Where You Left Off',
     continueMessage: isAr
       ? 'عد بسرعة إلى آخر كرت أو سرعة أو قسم استخدمته على هذا الجهاز.'
       : 'Jump right back to your last saved card, speed tier, or visited section.',
-    supportPhone: '770000000',
-    supportHours: isAr ? 'يومياً من 8 صباحاً حتى 11 مساءً' : 'Daily 8:00 AM – 11:00 PM',
+    supportPhone: '',
+    supportHours: isAr ? 'يومياً · 8:00 ص – 11:00 م' : 'Daily · 8:00 AM – 11:00 PM',
     supportMessage: isAr
-      ? 'فريق الدعم الفني جاهز لخدمتك وحل أي استفسار عبر الاتصال أو واتساب.'
-      : 'Our support team is ready to assist you via call or WhatsApp.',
+      ? 'خصّص رقم الدعم الفني ورابط واتساب من لوحة التحكم.'
+      : 'Configure your support phone and WhatsApp contact in the Admin Console.',
     promoBannerText: isAr
-      ? 'عروض خاصة على الباقات الأسبوعية والشهرية — سرعة وثبات مضمون'
-      : 'Special deals on weekly & monthly plans — guaranteed speed and stability',
-    unifiedWalletCode: '100200',
+      ? 'مساحة مخصصة لإعلانات وعروض شبكتك — قابلة للتعديل من لوحة التحكم'
+      : 'Dedicated announcement banner for your network offers — editable from Admin Console',
+    unifiedWalletCode: '000000',
     theme: {...DEFAULT_NETWORK_THEME},
     wallets: [
       {
-        id: 'wal-default-1',
-        name: isAr ? 'المحفظة الموحدة / بنك إلكتروني' : 'Unified E-Wallet / Mobile Bank',
-        code: '100200',
+        id: 'wal-sample-1',
+        name: isAr ? 'محفظة دفع إلكترونية (نموذج)' : 'E-Wallet Payment (Sample)',
+        code: '000000',
         icon: 'wallet',
-        note: isAr ? 'متاح 24 ساعة مجاناً بدون إنترنت' : 'Available 24/7 free offline',
+        note: isAr ? 'قم بتعديل الاسم والكود من لوحة التحكم' : 'Edit name & code in Admin Console',
         steps: [
           isAr
-            ? 'افتح تطبيق المحفظة أو البنك الإلكتروني واختر الدفع للتجار / شراء كروت الإنترنت.'
-            : 'Open your wallet app and select Merchant Payment / Wi-Fi Cards.',
+            ? 'افتح تطبيق المحفظة أو البنك الإلكتروني واختر خدمة دفع كروت الشبكات.'
+            : 'Open your e-wallet app and select Wi-Fi Card / Merchant Payment.',
           isAr
-            ? 'أدخل كود الشبكة أو المحفظة الموضح أعلاه ثم اختر الباقة والمبلغ.'
-            : 'Enter the wallet code shown above and choose your package amount.',
+            ? 'أدخل كود الشبكة المخصص ثم اختر الفئة المطلوبة.'
+            : 'Enter your network code and select the desired package.',
           isAr
-            ? 'أكّد العملية وستصلك رسالة نصية برقم الكرت الرقمي للدخول فوراً.'
-            : 'Confirm payment to receive your numeric voucher code immediately.',
-        ],
-      },
-      {
-        id: 'wal-default-2',
-        name: isAr ? 'محفظة الدفع السريع' : 'Quick Pay Wallet',
-        code: '200300',
-        icon: 'smartphone',
-        note: isAr ? 'تفعيل فوري للكروت الرقمية' : 'Instant digital voucher delivery',
-        steps: [
-          isAr ? 'اختر خدمة دفع الفواتير والشبكات.' : 'Select Network & Bills payment.',
-          isAr ? 'أدخل رقم الكود 200300 وحدد قيمة الكرت المطلوب.' : 'Enter code 200300 and select card value.',
-          isAr ? 'استخدم الرقم المرسل في خانة تسجيل الدخول بالكرت.' : 'Enter the received digits into the Card Login box.',
+            ? 'أكّد الدفع ليصلك رقم الكرت الرقمي للدخول فوراً.'
+            : 'Confirm payment to receive your numeric voucher code.',
         ],
       },
     ],
     packages: [
       {
-        id: 'pkg-default-1',
-        name: isAr ? 'باقة الساعتين' : '2-Hour Pass',
-        speedLabel: STANDARD_SPEED_TIERS[3].ar,
+        id: 'pkg-sample-1',
+        name: isAr ? 'باقة اقتصادية' : 'Economy Plan',
+        speedLabel: STANDARD_SPEED_TIERS[2].ar,
         durationLabel: isAr ? 'ساعتان' : '2 Hours',
         price: 100,
         currency: 'ريال',
-        description: isAr ? 'مناسبة للتصفح السريع وتطبيقات التواصل' : 'Great for quick browsing & chat',
+        description: isAr ? 'مناسبة للتصفح السريع وتطبيقات المراسلة' : 'Ideal for browsing & chat',
         featured: false,
       },
       {
-        id: 'pkg-default-2',
-        name: isAr ? 'باقة اليوم الكامل' : '24-Hour Pass',
-        speedLabel: STANDARD_SPEED_TIERS[4].ar,
-        durationLabel: isAr ? '24 ساعة' : '24 Hours',
-        price: 250,
+        id: 'pkg-sample-2',
+        name: isAr ? 'باقة قياسية' : 'Standard Plan',
+        speedLabel: STANDARD_SPEED_TIERS[1].ar,
+        durationLabel: isAr ? '12 ساعة' : '12 Hours',
+        price: 200,
         currency: 'ريال',
-        description: isAr ? 'سرعة عالية وثبات ممتاز طوال اليوم' : 'High speed all day long',
+        description: isAr ? 'سرعة متوازنة للاستخدام اليومي' : 'Balanced speed for daily use',
+        featured: false,
+      },
+      {
+        id: 'pkg-sample-3',
+        name: isAr ? 'باقة متقدمة' : 'Plus Plan',
+        speedLabel: STANDARD_SPEED_TIERS[3].ar,
+        durationLabel: isAr ? '24 ساعة' : '24 Hours',
+        price: 300,
+        currency: 'ريال',
+        description: isAr ? 'ثبات ممتاز للفيديو والاجتماعات' : 'Great stability for video & calls',
         featured: true,
       },
       {
-        id: 'pkg-default-3',
-        name: isAr ? 'الباقة الأسبوعية' : 'Weekly Pass',
-        speedLabel: STANDARD_SPEED_TIERS[5].ar,
+        id: 'pkg-sample-4',
+        name: isAr ? 'باقة فائقة' : 'Ultra Plan',
+        speedLabel: STANDARD_SPEED_TIERS[0].ar,
         durationLabel: isAr ? '7 أيام' : '7 Days',
-        price: 1000,
+        price: 1200,
         currency: 'ريال',
-        description: isAr ? 'مخصصة للعمل والبث المتواصل' : 'Built for streaming & remote work',
-        featured: false,
-      },
-      {
-        id: 'pkg-default-4',
-        name: isAr ? 'الباقة الشهرية الفائقة' : 'Monthly Ultra',
-        speedLabel: STANDARD_SPEED_TIERS[6].ar,
-        durationLabel: isAr ? '30 يوماً' : '30 Days',
-        price: 3500,
-        currency: 'ريال',
-        description: isAr ? 'أعلى أولوية في السرعة والألعاب' : 'Top priority speed & low ping',
+        description: isAr ? 'أعلى أولوية في السرعة والأداء' : 'Top priority speed & performance',
         featured: true,
       },
     ],
     posLocations: [
       {
-        id: 'pos-default-1',
-        name: isAr ? 'نقطة البيع الرئيسية' : 'Main Authorized Point of Sale',
-        area: isAr ? 'الشارع العام — وسط الحي' : 'Main Street — Downtown',
-        hours: isAr ? '7 صباحاً – 12 منتصف الليل' : '7:00 AM – 12:00 AM',
-        phone: '770000001',
+        id: 'pos-sample-1',
+        name: isAr ? 'نقطة بيع معتمدة (نموذج)' : 'Authorized Point of Sale (Sample)',
+        area: isAr ? 'أضف اسم المنطقة من لوحة التحكم' : 'Add area from Admin Console',
+        hours: isAr ? '8 صباحاً – 11 مساءً' : '8:00 AM – 11:00 PM',
+        phone: '',
       },
     ],
     instructions: [
       {
-        id: 'guide-default-1',
+        id: 'guide-sample-1',
         question: isAr ? 'كيف أدخل بالإنترنت بعد شراء الكرت؟' : 'How do I connect after buying a voucher?',
         answer: isAr
           ? 'أدخل رقم الكرت المكون من 8 أو 9 أرقام في خانة الدخول، اختر السرعة المناسبة، ثم اضغط تسجيل الدخول والتحقق الفوري.'
-          : 'Enter your 8- or 9-digit card number in the login field, select your speed tier, and tap Login & Verify.',
-      },
-      {
-        id: 'guide-default-2',
-        question: isAr ? 'هل تعمل تطبيقات المحافظ بدون رصيد إنترنت؟' : 'Do wallet apps work without internet balance?',
-        answer: isAr
-          ? 'نعم، تطبيقات المحافظ المدعومة مضافة ضمن قائمة الوصول المجاني في الراوتر لتتمكن من شراء الكرت في أي وقت.'
-          : 'Yes, supported wallet apps are whitelisted on the router walled garden for free offline card purchases.',
+          : 'Enter your 8- or 9-digit card number in the login box, pick your speed tier, and tap Login & Verify.',
       },
     ],
   };

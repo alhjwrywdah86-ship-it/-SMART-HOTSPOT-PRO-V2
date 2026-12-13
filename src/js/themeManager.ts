@@ -30,8 +30,8 @@ export function resolveEffectiveTheme(theme?: Partial<NetworkThemeConfig> | null
       : DEFAULT_NETWORK_THEME.borderPreset;
 
   let borderColor = theme?.borderColor || DEFAULT_NETWORK_THEME.borderColor;
-  if (borderPreset === 'blue') borderColor = '#2563EB';
-  else if (borderPreset === 'red') borderColor = '#DC2626';
+  if (borderPreset === 'blue') borderColor = '#3B82F6';
+  else if (borderPreset === 'red') borderColor = '#EF4444';
 
   return {
     bgColor: theme?.bgColor || DEFAULT_NETWORK_THEME.bgColor,
@@ -47,12 +47,12 @@ export function applyThemeToDocument(theme?: Partial<NetworkThemeConfig> | null)
   const effective = resolveEffectiveTheme(theme);
   const root = document.documentElement;
 
-  const borderRgb = hexToRgb(effective.borderColor) || {r: 37, g: 99, b: 235};
-  const goldRgb = hexToRgb(effective.lightGoldColor) || {r: 250, g: 204, b: 21};
-  const surfaceRgb = hexToRgb(effective.surfaceColor) || {r: 18, g: 33, b: 66};
+  const borderRgb = hexToRgb(effective.borderColor) || {r: 59, g: 130, b: 246};
+  const goldRgb = hexToRgb(effective.lightGoldColor) || {r: 229, g: 184, b: 75};
+  const surfaceRgb = hexToRgb(effective.surfaceColor) || {r: 17, g: 29, b: 56};
 
-  const goldHi = shiftHex(effective.lightGoldColor, 34);
-  const goldDeep = shiftHex(effective.lightGoldColor, -26);
+  const goldHi = shiftHex(effective.lightGoldColor, 26);
+  const goldDeep = shiftHex(effective.lightGoldColor, -34);
 
   root.style.setProperty('--theme-bg', effective.bgColor);
   root.style.setProperty('--theme-surface', effective.surfaceColor);
@@ -66,7 +66,7 @@ export function applyThemeToDocument(theme?: Partial<NetworkThemeConfig> | null)
   root.style.setProperty('--theme-gold-deep', goldDeep);
   root.style.setProperty(
     '--theme-gold-glow',
-    `rgba(${goldRgb.r}, ${goldRgb.g}, ${goldRgb.b}, 0.45)`,
+    `rgba(${goldRgb.r}, ${goldRgb.g}, ${goldRgb.b}, 0.36)`,
   );
 
   root.style.setProperty('--theme-border-hex', effective.borderColor);

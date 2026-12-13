@@ -26,6 +26,7 @@ import {
 import {type FormEvent, useCallback, useEffect, useMemo, useState} from 'react';
 import {
   buildRelativePortalUrl,
+  clearTrialPreviewNetwork,
   fetchPublicNetwork,
   getQueryParam,
   getSystemMode,
@@ -175,6 +176,21 @@ export function SubscriberPortal() {
       url.searchParams.set('net', demo.slug);
       window.history.replaceState({}, '', url.toString());
       await loadPortalData(demo.slug);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleClearTrialPreview = async () => {
+    setLoading(true);
+    try {
+      await clearTrialPreviewNetwork('demo_net');
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('net') === 'demo_net') {
+        url.searchParams.delete('net');
+        window.history.replaceState({}, '', url.toString());
+      }
+      await loadPortalData(undefined);
     } finally {
       setLoading(false);
     }
@@ -437,41 +453,82 @@ export function SubscriberPortal() {
             </div>
           </div>
         ) : !network ? (
-          /* Fresh Commercial State — Zero Hardcoded Network Data + Trial Default Option */
-          <section className="gold-card relative overflow-hidden rounded-3xl p-8 text-center sm:p-12">
-            <div className="relative z-10 mx-auto max-w-xl space-y-5">
-              <div className="gold-inner-dark mx-auto flex h-16 w-16 items-center justify-center rounded-2xl">
-                <Wifi className="h-8 w-8 light-gold-text" />
+          /* Fresh Commercial State — Zero Hardcoded Network Data + Multi-Tenant Directory */
+          <div className="space-y-6">
+            <section className="gold-card relative overflow-hidden rounded-3xl p-8 text-center sm:p-12">
+              <div className="relative z-10 mx-auto max-w-xl space-y-5">
+                <div className="gold-inner-dark mx-auto flex h-16 w-16 items-center justify-center rounded-2xl">
+                  <Wifi className="h-8 w-8 light-gold-text" />
+                </div>
+                <h1 className="font-display text-2xl font-extrabold gold-gradient-text sm:text-3xl">
+                  {t.setupNeededTitle}
+                </h1>
+                <p className="text-sm font-medium leading-relaxed text-[#CBD5E1] sm:text-base">
+                  {t.setupNeededDesc}
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <a
+                    href="./admin.html"
+                    className="gold-gradient-bg inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-extrabold shadow-lg transition-transform hover:scale-[1.02]"
+                  >
+                    <Shield className="h-4 w-4" />
+                    <span>{t.goToAdmin}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => void handleLaunchTrialDefault('demo_net')}
+                    className="theme-btn-outline inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold"
+                  >
+                    <RotateCcw className="h-4 w-4 light-gold-text" />
+                    <span>
+                      {lang === 'ar'
+                        ? 'تشغيل معاينة تجريبية مؤقتة'
+                        : 'Launch Temporary Preview'}
+                    </span>
+                  </button>
+                </div>
               </div>
-              <h1 className="font-display text-2xl font-extrabold text-[#071024] sm:text-3xl">
-                {t.setupNeededTitle}
-              </h1>
-              <p className="text-sm font-semibold leading-relaxed text-[#1E293B] sm:text-base">
-                {t.setupNeededDesc}
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <a
-                  href="./admin.html"
-                  className="gold-inner-dark light-gold-text inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-extrabold shadow-lg transition-transform hover:scale-[1.02]"
-                >
-                  <Shield className="h-4 w-4" />
-                  <span>{t.goToAdmin}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => void handleLaunchTrialDefault('demo_net')}
-                  className="theme-btn-outline inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold"
-                >
-                  <RotateCcw className="h-4 w-4 light-gold-text" />
-                  <span>
-                    {lang === 'ar'
-                      ? 'تشغيل بالوضع الافتراضي (للمعاينة)'
-                      : 'Launch Default Preview Mode'}
-                  </span>
-                </button>
-              </div>
-            </div>
-          </section>
+            </section>
+
+            {availableNetworks.length > 0 && (
+              <section className="gold-card rounded-3xl p-6">
+                <h2 className="light-gold-text mb-4 text-base font-extrabold">
+                  {t.chooseNetworkTitle}
+                </h2>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {availableNetworks.map((item) => (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      onClick={() => handleSwitchNetwork(item.slug)}
+                      className="gold-option-card flex items-center gap-3 rounded-2xl p-4 text-start transition-transform hover:-translate-y-0.5"
+                    >
+                      {item.logoUrl ? (
+                        <img
+                          src={item.logoUrl}
+                          alt={item.name}
+                          referrerPolicy="no-referrer"
+                          className="h-12 w-12 shrink-0 rounded-xl border theme-border-strong object-cover"
+                        />
+                      ) : (
+                        <div className="gold-inner-dark flex h-12 w-12 shrink-0 items-center justify-center rounded-xl">
+                          <Wifi className="h-5 w-5 light-gold-text" />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <div className="light-gold-text truncate text-sm font-extrabold">
+                          {item.name}
+                        </div>
+                        <div className="font-mono-num truncate text-xs text-[#CBD5E1]">
+                          ?net={item.slug}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
         ) : (
           <div className="space-y-7">
             {/* 1. Network Identity Hero & Religious / Awareness Card */}
@@ -501,8 +558,8 @@ export function SubscriberPortal() {
                         className="h-16 w-16 shrink-0 rounded-2xl border-2 theme-border-strong bg-[#070B16] object-cover sm:h-20 sm:w-20"
                       />
                     ) : (
-                      <div className="gold-card flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl sm:h-20 sm:w-20">
-                        <Wifi className="h-8 w-8 text-[#071024]" />
+                      <div className="gold-option-card flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl sm:h-20 sm:w-20">
+                        <Wifi className="h-8 w-8 light-gold-text" />
                       </div>
                     )}
 
@@ -544,22 +601,32 @@ export function SubscriberPortal() {
                     )}
 
                     {network.slug === 'demo_net' && (
-                      <button
-                        type="button"
-                        onClick={() => void handleLaunchTrialDefault('demo_net')}
-                        className="theme-btn-outline light-gold-text inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" />
-                        <span>{lang === 'ar' ? 'العودة للوضع الافتراضي' : 'Reset Default'}</span>
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void handleLaunchTrialDefault('demo_net')}
+                          className="theme-btn-outline light-gold-text inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          <span>{lang === 'ar' ? 'إعادة ضبط المعاينة' : 'Reset Preview'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleClearTrialPreview()}
+                          className="gold-gradient-bg inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-extrabold"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          <span>{t.exitTrialReset}</span>
+                        </button>
+                      </div>
                     )}
                   </div>
                 </div>
 
                 {network.religiousCard && (
                   <div className="gold-card mt-6 rounded-2xl px-4 py-3">
-                    <p className="flex items-start gap-2.5 text-xs font-extrabold leading-relaxed text-[#071024] sm:text-sm">
-                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#071024]" />
+                    <p className="light-gold-text flex items-start gap-2.5 text-xs font-bold leading-relaxed sm:text-sm">
+                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{network.religiousCard}</span>
                     </p>
                   </div>
@@ -583,7 +650,7 @@ export function SubscriberPortal() {
               {searchResults && (
                 <div className="gold-card rounded-2xl p-4">
                   {searchResults.length === 0 ? (
-                    <p className="text-center text-xs font-bold text-[#071024]">{t.searchNoResults}</p>
+                    <p className="text-center text-xs font-semibold text-[#CBD5E1]">{t.searchNoResults}</p>
                   ) : (
                     <div className="space-y-2">
                       {searchResults.slice(0, 8).map((res) => (
@@ -615,12 +682,12 @@ export function SubscriberPortal() {
               {showContinueBanner && (
                 <div className="gold-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
                   <div className="space-y-0.5">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-[#071024] sm:text-sm">
+                    <div className="light-gold-text flex items-center gap-2 text-xs font-extrabold sm:text-sm">
                       <RotateCcw className="h-4 w-4" />
                       <span>{network.continueTitle || t.continueTitle}</span>
                     </div>
                     {network.continueMessage && (
-                      <p className="text-xs font-semibold text-[#1E293B]">{network.continueMessage}</p>
+                      <p className="text-xs font-medium text-[#CBD5E1]">{network.continueMessage}</p>
                     )}
                   </div>
 
@@ -668,7 +735,7 @@ export function SubscriberPortal() {
               )}
             </section>
 
-            {/* 3. Main Two-Column Workspace: Bright Gold Card Login + Bright Gold E-Wallet Purchase */}
+            {/* 3. Main Two-Column Workspace: Satin-Gold Card Login + E-Wallet Purchase */}
             <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
               {/* Card Login Form */}
               <section
@@ -678,10 +745,10 @@ export function SubscriberPortal() {
                 <div>
                   <div className="mb-5 flex items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-xl font-extrabold text-[#071024] sm:text-2xl">
+                      <h2 className="light-gold-text text-xl font-extrabold sm:text-2xl">
                         {t.cardLoginTitle}
                       </h2>
-                      <p className="mt-1 text-xs font-semibold text-[#1E293B] sm:text-sm">
+                      <p className="mt-1 text-xs font-medium text-[#CBD5E1] sm:text-sm">
                         {t.cardLoginSubtitle}
                       </p>
                     </div>
@@ -695,14 +762,14 @@ export function SubscriberPortal() {
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <label
                           htmlFor="voucher-input"
-                          className="text-xs font-extrabold text-[#071024]"
+                          className="text-xs font-bold text-[#F8FAFC]"
                         >
                           {t.cardNumberLabel}
                         </label>
                         <button
                           type="button"
                           onClick={() => setSavedCardsModalOpen(true)}
-                          className="gold-inner-dark light-gold-text inline-flex min-h-[34px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold"
+                          className="theme-btn-outline light-gold-text inline-flex min-h-[34px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold"
                         >
                           <History className="h-3.5 w-3.5" />
                           <span>
@@ -727,7 +794,7 @@ export function SubscriberPortal() {
                         <button
                           type="button"
                           onClick={() => setQrModalOpen(true)}
-                          className="gold-inner-dark light-gold-text inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold whitespace-nowrap transition-transform hover:scale-[1.01]"
+                          className="theme-btn-outline light-gold-text inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold whitespace-nowrap transition-transform hover:scale-[1.01]"
                         >
                           <QrCode className="h-4 w-4" />
                           <span>{t.qrQuickLogin}</span>
@@ -738,7 +805,7 @@ export function SubscriberPortal() {
                     <div>
                       <label
                         htmlFor="speed-select"
-                        className="mb-2 block text-xs font-extrabold text-[#071024]"
+                        className="mb-2 block text-xs font-bold text-[#F8FAFC]"
                       >
                         {t.speedSelectLabel}
                       </label>
@@ -766,7 +833,7 @@ export function SubscriberPortal() {
                           <Sliders className="h-4 w-4" />
                           <span>{t.advancedOptionsBtn}</span>
                         </button>
-                        <span className="text-[11px] font-semibold text-[#CBD5E1]">
+                        <span className="text-[11px] font-medium text-[#CBD5E1]">
                           {activeAdvSummary.slice(0, 2).join(' · ')}
                         </span>
                       </div>
@@ -775,7 +842,7 @@ export function SubscriberPortal() {
                     {formError && (
                       <div
                         role="alert"
-                        className="flex items-start gap-2.5 rounded-xl border-2 border-red-600 bg-red-950/95 p-3.5 text-xs font-bold leading-relaxed text-red-100 sm:text-sm"
+                        className="flex items-start gap-2.5 rounded-xl border border-red-500 bg-red-950/85 p-3.5 text-xs font-bold leading-relaxed text-red-100 sm:text-sm"
                       >
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
                         <span>{formError}</span>
@@ -847,7 +914,7 @@ export function SubscriberPortal() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="gold-inner-dark light-gold-text min-h-[54px] w-full rounded-xl px-6 text-sm font-extrabold tracking-wide shadow-xl transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 sm:text-base"
+                      className="gold-gradient-bg min-h-[54px] w-full rounded-xl px-6 text-sm font-extrabold tracking-wide shadow-xl transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 sm:text-base"
                     >
                       {submitting ? t.verifying : t.loginSubmitBtn}
                     </button>
@@ -863,8 +930,8 @@ export function SubscriberPortal() {
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-xl font-extrabold text-[#071024]">{t.walletHeroTitle}</h2>
-                      <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#1E293B] sm:text-sm">
+                      <h2 className="light-gold-text text-xl font-extrabold">{t.walletHeroTitle}</h2>
+                      <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#CBD5E1] sm:text-sm">
                         {t.walletHeroDesc}
                       </p>
                     </div>
@@ -935,7 +1002,7 @@ export function SubscriberPortal() {
                 <button
                   type="button"
                   onClick={() => setWalletModalOpen(true)}
-                  className="gold-inner-dark light-gold-text mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold shadow-xl transition-transform hover:scale-[1.01]"
+                  className="gold-gradient-bg mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold shadow-xl transition-transform hover:scale-[1.01]"
                 >
                   <Wallet className="h-4 w-4" />
                   <span>{t.openWalletsBtn}</span>
@@ -950,12 +1017,12 @@ export function SubscriberPortal() {
                   src={AD_BACKDROP}
                   alt={t.offersSection}
                   referrerPolicy="no-referrer"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-multiply"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
                 />
                 <div className="relative z-10 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-7">
                   <div className="space-y-1">
-                    <div className="text-xs font-extrabold text-[#1E293B]">{t.offersSection}</div>
-                    <p className="text-base font-extrabold text-[#071024] sm:text-lg">
+                    <div className="light-gold-text text-xs font-extrabold">{t.offersSection}</div>
+                    <p className="text-base font-bold text-[#F8FAFC] sm:text-lg">
                       {network.promoBannerText}
                     </p>
                   </div>
@@ -964,7 +1031,7 @@ export function SubscriberPortal() {
                       href={network.promoBannerUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="gold-inner-dark light-gold-text inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold"
+                      className="gold-gradient-bg inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold"
                     >
                       <span>{lang === 'ar' ? 'استعراض العرض' : 'View Offer'}</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -974,59 +1041,68 @@ export function SubscriberPortal() {
               </section>
             )}
 
-            {/* 5. Packages & Pricing (Bright Gold Option Cards with Blue/Red Borders) */}
-            {network.packages.length > 0 && (
-              <section id="section-packages" className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="light-gold-text text-xl font-extrabold">{t.packagesSection}</h2>
-                  <span className="font-mono-num gold-inner-dark light-gold-text rounded-lg px-2.5 py-1 text-xs font-bold">
-                    {network.packages.length}
-                  </span>
-                </div>
+            {/* 5. Packages & Pricing (Always Present & Interactive Selection) */}
+            <section id="section-packages" className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="light-gold-text text-xl font-extrabold">{t.packagesSection}</h2>
+                <span className="font-mono-num gold-inner-dark light-gold-text rounded-lg px-2.5 py-1 text-xs font-bold">
+                  {network.packages.length}
+                </span>
+              </div>
 
+              {network.packages.length === 0 ? (
+                <div className="gold-card rounded-2xl p-6 text-center text-xs font-medium text-[#CBD5E1] sm:text-sm">
+                  {t.packagesEmpty}
+                </div>
+              ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {network.packages.map((pkg) => (
-                    <button
-                      key={pkg.id}
-                      type="button"
-                      onClick={() => {
-                        handleSpeedChange(pkg.speedLabel);
-                        jumpToSection('section-login');
-                      }}
-                      className="gold-card flex flex-col justify-between rounded-2xl p-5 text-start transition-transform hover:-translate-y-0.5"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-base font-extrabold text-[#071024]">{pkg.name}</span>
-                          {pkg.featured && (
-                            <span className="gold-inner-dark flex h-7 w-7 shrink-0 items-center justify-center rounded-lg">
-                              <Star className="h-3.5 w-3.5 fill-current light-gold-text" />
-                            </span>
+                  {network.packages.map((pkg) => {
+                    const isSelected = selectedSpeed === pkg.speedLabel;
+                    return (
+                      <button
+                        key={pkg.id}
+                        type="button"
+                        onClick={() => {
+                          handleSpeedChange(pkg.speedLabel);
+                          jumpToSection('section-login');
+                        }}
+                        className={`gold-option-card flex flex-col justify-between rounded-2xl p-5 text-start transition-transform hover:-translate-y-0.5 ${
+                          isSelected ? 'ring-2 ring-[var(--theme-gold-light)]' : ''
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="light-gold-text text-base font-extrabold">{pkg.name}</span>
+                            {pkg.featured && (
+                              <span className="gold-inner-dark flex h-7 w-7 shrink-0 items-center justify-center rounded-lg">
+                                <Star className="h-3.5 w-3.5 fill-current light-gold-text" />
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-2 inline-block rounded-lg border theme-border bg-[#070E1D] px-2.5 py-0.5 text-xs font-bold text-[#F8FAFC]">
+                            {pkg.speedLabel}
+                          </div>
+                          {pkg.description && (
+                            <p className="mt-2.5 text-xs font-medium leading-relaxed text-[#CBD5E1]">
+                              {pkg.description}
+                            </p>
                           )}
                         </div>
-                        <div className="mt-1.5 inline-block rounded-lg bg-[#071024] px-2.5 py-0.5 text-xs font-bold light-gold-text">
-                          {pkg.speedLabel}
-                        </div>
-                        {pkg.description && (
-                          <p className="mt-2.5 text-xs font-semibold leading-relaxed text-[#1E293B]">
-                            {pkg.description}
-                          </p>
-                        )}
-                      </div>
 
-                      <div className="gold-inner-dark mt-4 flex items-baseline justify-between rounded-xl px-3.5 py-2.5">
-                        <span className="text-xs font-semibold text-[#CBD5E1]">
-                          {pkg.durationLabel}
-                        </span>
-                        <span className="font-mono-num light-gold-text text-base font-extrabold">
-                          {pkg.price} {pkg.currency}
-                        </span>
-                      </div>
-                    </button>
-                  ))}
+                        <div className="gold-inner-dark mt-4 flex items-baseline justify-between rounded-xl px-3.5 py-2.5">
+                          <span className="text-xs font-semibold text-[#CBD5E1]">
+                            {pkg.durationLabel}
+                          </span>
+                          <span className="font-mono-num light-gold-text text-base font-extrabold">
+                            {pkg.price} {pkg.currency}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
-              </section>
-            )}
+              )}
+            </section>
 
             {/* 6. Services Grid: POS Locations, Customer Support & Quick Share */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -1038,11 +1114,11 @@ export function SubscriberPortal() {
                   <div className="gold-inner-dark flex h-9 w-9 items-center justify-center rounded-xl">
                     <MapPin className="h-4 w-4 light-gold-text" />
                   </div>
-                  <h2 className="text-lg font-extrabold text-[#071024]">{t.posSection}</h2>
+                  <h2 className="light-gold-text text-lg font-extrabold">{t.posSection}</h2>
                 </div>
 
                 {network.posLocations.length === 0 ? (
-                  <p className="text-xs font-semibold text-[#1E293B]">
+                  <p className="text-xs font-medium text-[#CBD5E1]">
                     {lang === 'ar'
                       ? 'يمكنك إضافة نقاط البيع المعتمدة من لوحة التحكم.'
                       : 'Authorized points of sale can be added from the Admin Console.'}
@@ -1080,7 +1156,7 @@ export function SubscriberPortal() {
                     <div className="gold-inner-dark flex h-9 w-9 items-center justify-center rounded-xl">
                       <Phone className="h-4 w-4 light-gold-text" />
                     </div>
-                    <h2 className="text-lg font-extrabold text-[#071024]">{t.supportSection}</h2>
+                    <h2 className="light-gold-text text-lg font-extrabold">{t.supportSection}</h2>
                   </div>
 
                   {hasSupportInfo ? (
@@ -1091,13 +1167,13 @@ export function SubscriberPortal() {
                         </div>
                       )}
                       {network.supportHours && (
-                        <div className="flex items-center gap-2 text-xs font-bold text-[#1E293B]">
-                          <Clock className="h-3.5 w-3.5 text-[#071024]" />
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#CBD5E1]">
+                          <Clock className="h-3.5 w-3.5 light-gold-text" />
                           <span>{network.supportHours}</span>
                         </div>
                       )}
                       {network.supportMessage && (
-                        <p className="text-xs font-semibold leading-relaxed text-[#071024] sm:text-sm">
+                        <p className="text-xs font-medium leading-relaxed text-[#E2E8F0] sm:text-sm">
                           {network.supportMessage}
                         </p>
                       )}
@@ -1105,7 +1181,7 @@ export function SubscriberPortal() {
                         <div className="flex flex-wrap gap-2.5 pt-1">
                           <a
                             href={`tel:${network.supportPhone}`}
-                            className="gold-inner-dark light-gold-text inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold"
+                            className="gold-gradient-bg inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold"
                           >
                             <Phone className="h-4 w-4" />
                             <span>{t.callSupport}</span>
@@ -1114,7 +1190,7 @@ export function SubscriberPortal() {
                             href={`https://wa.me/${network.supportPhone.replace(/\D/g, '')}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="gold-inner-dark inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold text-[#F8FAFC]"
+                            className="theme-btn-outline inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold text-[#F8FAFC]"
                           >
                             <MessageCircle className="h-4 w-4 light-gold-text" />
                             <span>{t.whatsappSupport}</span>
@@ -1123,7 +1199,7 @@ export function SubscriberPortal() {
                       )}
                     </div>
                   ) : (
-                    <p className="text-xs font-semibold text-[#1E293B]">
+                    <p className="text-xs font-medium text-[#CBD5E1]">
                       {lang === 'ar'
                         ? 'أضف رقم خدمة العملاء وساعات الدعم من لوحة التحكم.'
                         : 'Configure support phone and hours in the Admin Console.'}
@@ -1131,16 +1207,16 @@ export function SubscriberPortal() {
                   )}
                 </div>
 
-                <div className="mt-6 border-t-2 border-[#071024]/20 pt-4">
-                  <div className="mb-2.5 flex items-center gap-2 text-xs font-extrabold text-[#071024]">
-                    <Share2 className="h-3.5 w-3.5" />
+                <div className="mt-6 border-t theme-divider pt-4">
+                  <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-[#F8FAFC]">
+                    <Share2 className="h-3.5 w-3.5 light-gold-text" />
                     <span>{t.sharePortal}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => copyText('share-link', portalShareUrl)}
-                      className="gold-inner-dark light-gold-text inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold"
+                      className="theme-btn-outline light-gold-text inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold"
                     >
                       {copiedKey === 'share-link' ? (
                         <Check className="h-3.5 w-3.5" />
@@ -1154,7 +1230,7 @@ export function SubscriberPortal() {
                       href={`https://wa.me/?text=${encodeURIComponent(`${network.name}\n${portalShareUrl}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-[#F8FAFC]"
+                      className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-[#F8FAFC]"
                     >
                       <MessageCircle className="h-3.5 w-3.5 light-gold-text" />
                       <span>{t.shareWhatsApp}</span>
@@ -1171,7 +1247,7 @@ export function SubscriberPortal() {
                   <div className="gold-inner-dark flex h-9 w-9 items-center justify-center rounded-xl">
                     <BookOpen className="h-4 w-4 light-gold-text" />
                   </div>
-                  <h2 className="text-lg font-extrabold text-[#071024]">{t.guideSection}</h2>
+                  <h2 className="light-gold-text text-lg font-extrabold">{t.guideSection}</h2>
                 </div>
                 <div className="space-y-2.5">
                   {network.instructions.map((item) => (

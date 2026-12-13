@@ -32,7 +32,7 @@ export function QuickNavRail({lang, onJump}: QuickNavRailProps) {
         type="button"
         onClick={() => onJump('section-login')}
         title={t.navLogin}
-        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#071024] transition-colors hover:bg-[#071024]/15"
+        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#F8FAFC] transition-colors hover:bg-white/10 hover:text-[var(--theme-gold-hi)]"
       >
         <CreditCard className="h-4 w-4" />
       </button>
@@ -40,7 +40,7 @@ export function QuickNavRail({lang, onJump}: QuickNavRailProps) {
         type="button"
         onClick={() => onJump('section-wallets')}
         title={t.navWallets}
-        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#071024] transition-colors hover:bg-[#071024]/15"
+        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#F8FAFC] transition-colors hover:bg-white/10 hover:text-[var(--theme-gold-hi)]"
       >
         <Wallet className="h-4 w-4" />
       </button>
@@ -48,7 +48,7 @@ export function QuickNavRail({lang, onJump}: QuickNavRailProps) {
         type="button"
         onClick={() => onJump('section-packages')}
         title={t.navPackages}
-        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#071024] transition-colors hover:bg-[#071024]/15"
+        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#F8FAFC] transition-colors hover:bg-white/10 hover:text-[var(--theme-gold-hi)]"
       >
         <Package className="h-4 w-4" />
       </button>
@@ -56,7 +56,7 @@ export function QuickNavRail({lang, onJump}: QuickNavRailProps) {
         type="button"
         onClick={() => onJump('section-pos')}
         title={t.navServices}
-        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#071024] transition-colors hover:bg-[#071024]/15"
+        className="flex h-10 w-10 items-center justify-center rounded-xl text-[#F8FAFC] transition-colors hover:bg-white/10 hover:text-[var(--theme-gold-hi)]"
       >
         <Layers className="h-4 w-4" />
       </button>
