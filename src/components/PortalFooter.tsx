@@ -2,13 +2,12 @@ import {FOOTER_CREDIT} from '../js/i18n';
 
 export function PortalFooter() {
   return (
-    <footer
-      className="no-print mt-12 border-t theme-border px-4 py-5 text-center"
-      style={{backgroundColor: 'color-mix(in srgb, var(--theme-bg) 96%, #000)'}}
-    >
-      <p className="light-gold-text mx-auto max-w-4xl text-xs font-semibold tracking-wide sm:text-sm">
-        {FOOTER_CREDIT}
-      </p>
+    <footer className="no-print mx-auto mt-10 w-full max-w-6xl px-4 pb-6 sm:px-6">
+      <div className="gold-glow-footer rounded-2xl px-5 py-4 text-center">
+        <p className="text-sm font-extrabold tracking-wide text-[#071024] sm:text-base">
+          {FOOTER_CREDIT}
+        </p>
+      </div>
     </footer>
   );
 }

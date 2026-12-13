@@ -17,8 +17,11 @@ import {
   localAdminUpdateNetwork,
   localFetchPublicNetwork,
   localListPublicNetworks,
+  localMirrorPublicNetwork,
   localRedeemCard,
+  localResetOrSeedDefaultNetwork,
 } from './localFallbackStore';
+import {buildDefaultTemplatePatch} from './starterTemplate';
 import {
   isSupabaseConfigured,
   supabaseGetPublicNetwork,
@@ -116,7 +119,10 @@ export async function fetchPublicNetwork(
   if (isSupabaseConfigured && slug) {
     try {
       const cloudNet = await supabaseGetPublicNetwork(slug);
-      if (cloudNet) return cloudNet;
+      if (cloudNet) {
+        localMirrorPublicNetwork(cloudNet);
+        return cloudNet;
+      }
     } catch {
       // fall through
     }
@@ -128,7 +134,10 @@ export async function fetchPublicNetwork(
       const res = await fetch(`./api/public/network${query}`);
       if (res.ok) {
         const data = (await res.json()) as {found?: boolean; network?: PublicNetworkConfig};
-        if (data.found && data.network) return data.network;
+        if (data.found && data.network) {
+          localMirrorPublicNetwork(data.network);
+          return data.network;
+        }
       }
     } catch {
       // fall through to localStorage
@@ -136,6 +145,32 @@ export async function fetchPublicNetwork(
   }
 
   return localFetchPublicNetwork(slug);
+}
+
+export async function seedOrResetTrialDefaultNetwork(
+  isAr: boolean,
+  slug = 'demo_net',
+): Promise<PublicNetworkConfig> {
+  const patch = buildDefaultTemplatePatch(isAr);
+  if (await isExpressBackendAvailable()) {
+    try {
+      const res = await fetch('./api/public/trial-default', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({patch, slug}),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {network?: PublicNetworkConfig};
+        if (data.network) {
+          localMirrorPublicNetwork(data.network);
+          return data.network;
+        }
+      }
+    } catch {
+      // fall through to local store
+    }
+  }
+  return localResetOrSeedDefaultNetwork(patch, slug);
 }
 
 export async function redeemHotspotCard(params: {
@@ -193,6 +228,7 @@ export async function adminRegisterNetwork(payload: {
     if (!res.ok || !data.token || !data.network) {
       throw new Error(data.error || 'REGISTER_FAILED');
     }
+    localMirrorPublicNetwork(data.network);
     return {token: data.token, network: data.network};
   }
 
@@ -217,6 +253,7 @@ export async function adminLoginNetwork(payload: {
     if (!res.ok || !data.token || !data.network) {
       throw new Error(data.error || 'LOGIN_FAILED');
     }
+    localMirrorPublicNetwork(data.network);
     return {token: data.token, network: data.network};
   }
 
@@ -239,7 +276,15 @@ export async function adminFetchDashboard(token: string): Promise<{
   if (!res.ok) {
     throw new Error('UNAUTHORIZED');
   }
-  return res.json();
+  const data = (await res.json()) as {
+    network: PublicNetworkConfig;
+    ownerEmail: string;
+    stats: NetworkStats;
+    cards: HotspotCard[];
+    logs: SalesLog[];
+  };
+  if (data.network) localMirrorPublicNetwork(data.network);
+  return data;
 }
 
 export async function adminUpdateNetwork(
@@ -261,6 +306,7 @@ export async function adminUpdateNetwork(
   if (!res.ok || !data.network) {
     throw new Error(data.error || 'UPDATE_FAILED');
   }
+  localMirrorPublicNetwork(data.network);
   return data.network;
 }
 

@@ -259,6 +259,98 @@ async function startServer() {
     res.json({found: true, network: toPublicNetwork(found)});
   });
 
+  // Public: launch or reset editable trial/default network ONLY when empty or targeting demo_net
+  app.post('/api/public/trial-default', (req, res) => {
+    const body = req.body as {patch?: Partial<PublicNetworkConfig>; slug?: unknown};
+    const requestedSlug =
+      typeof body.slug === 'string' && SLUG_REGEX.test(body.slug.trim())
+        ? body.slug.trim().toLowerCase()
+        : 'demo_net';
+
+    const store = ensureStore();
+    if (store.networks.length > 0 && requestedSlug !== 'demo_net') {
+      res.status(403).json({error: 'TRIAL_RESET_ONLY_FOR_DEMO'});
+      return;
+    }
+
+    const patch = body.patch || {};
+    const idx = store.networks.findIndex((n) => n.slug.toLowerCase() === requestedSlug);
+    const nowIso = new Date().toISOString();
+
+    if (idx !== -1) {
+      const current = store.networks[idx];
+      if (current.ownerEmail !== 'demo@hotspot.local') {
+        res.status(403).json({error: 'OWNER_AUTH_REQUIRED'});
+        return;
+      }
+      const updated: StoredNetwork = {
+        ...current,
+        tagline: typeof patch.tagline === 'string' ? patch.tagline : current.tagline,
+        welcomeMessage:
+          typeof patch.welcomeMessage === 'string' ? patch.welcomeMessage : current.welcomeMessage,
+        religiousCard:
+          typeof patch.religiousCard === 'string' ? patch.religiousCard : current.religiousCard,
+        continueTitle:
+          typeof patch.continueTitle === 'string' ? patch.continueTitle : current.continueTitle,
+        continueMessage:
+          typeof patch.continueMessage === 'string' ? patch.continueMessage : current.continueMessage,
+        supportPhone:
+          typeof patch.supportPhone === 'string' ? patch.supportPhone : current.supportPhone,
+        supportHours:
+          typeof patch.supportHours === 'string' ? patch.supportHours : current.supportHours,
+        supportMessage:
+          typeof patch.supportMessage === 'string' ? patch.supportMessage : current.supportMessage,
+        promoBannerText:
+          typeof patch.promoBannerText === 'string' ? patch.promoBannerText : current.promoBannerText,
+        unifiedWalletCode:
+          typeof patch.unifiedWalletCode === 'string'
+            ? patch.unifiedWalletCode
+            : current.unifiedWalletCode,
+        theme: sanitizeTheme(patch.theme, DEFAULT_NETWORK_THEME),
+        wallets: Array.isArray(patch.wallets) ? patch.wallets : current.wallets,
+        packages: Array.isArray(patch.packages) ? patch.packages : current.packages,
+        posLocations: Array.isArray(patch.posLocations) ? patch.posLocations : current.posLocations,
+        instructions: Array.isArray(patch.instructions) ? patch.instructions : current.instructions,
+        updatedAt: nowIso,
+      };
+      store.networks[idx] = updated;
+      saveStore(store);
+      res.json({network: toPublicNetwork(updated)});
+      return;
+    }
+
+    const demoNet: StoredNetwork = {
+      id: crypto.randomUUID(),
+      slug: requestedSlug,
+      name: 'SMART HOTSPOT PRO',
+      ownerEmail: 'demo@hotspot.local',
+      passwordHash: hashPassword(crypto.randomBytes(16).toString('hex')),
+      tagline: typeof patch.tagline === 'string' ? patch.tagline : '',
+      welcomeMessage: typeof patch.welcomeMessage === 'string' ? patch.welcomeMessage : '',
+      religiousCard: typeof patch.religiousCard === 'string' ? patch.religiousCard : '',
+      continueTitle: typeof patch.continueTitle === 'string' ? patch.continueTitle : '',
+      continueMessage: typeof patch.continueMessage === 'string' ? patch.continueMessage : '',
+      supportPhone: typeof patch.supportPhone === 'string' ? patch.supportPhone : '',
+      supportHours: typeof patch.supportHours === 'string' ? patch.supportHours : '',
+      supportMessage: typeof patch.supportMessage === 'string' ? patch.supportMessage : '',
+      logoUrl: '',
+      promoBannerText: typeof patch.promoBannerText === 'string' ? patch.promoBannerText : '',
+      promoBannerUrl: '',
+      unifiedWalletCode: typeof patch.unifiedWalletCode === 'string' ? patch.unifiedWalletCode : '',
+      theme: sanitizeTheme(patch.theme, DEFAULT_NETWORK_THEME),
+      wallets: Array.isArray(patch.wallets) ? patch.wallets : [],
+      packages: Array.isArray(patch.packages) ? patch.packages : [],
+      posLocations: Array.isArray(patch.posLocations) ? patch.posLocations : [],
+      instructions: Array.isArray(patch.instructions) ? patch.instructions : [],
+      mikrotikHost: '',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    store.networks.push(demoNet);
+    saveStore(store);
+    res.status(201).json({network: toPublicNetwork(demoNet)});
+  });
+
   // Public: redeem / verify card for a specific tenant
   app.post('/api/public/redeem', (req, res) => {
     const body = req.body as {

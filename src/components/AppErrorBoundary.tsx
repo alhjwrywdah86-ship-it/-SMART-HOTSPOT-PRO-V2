@@ -136,10 +136,12 @@ export class AppErrorBoundary extends Component<
           </div>
         </main>
 
-        <footer className="border-t border-[#D4AF37]/20 bg-[#060608] px-4 py-5 text-center">
-          <p className="mx-auto max-w-4xl text-xs font-semibold tracking-wide text-[#D4AF37] sm:text-sm">
-            {FOOTER_CREDIT}
-          </p>
+        <footer className="mx-auto w-full max-w-2xl px-4 pb-6">
+          <div className="gold-glow-footer rounded-2xl px-5 py-4 text-center">
+            <p className="text-sm font-extrabold tracking-wide text-[#071024] sm:text-base">
+              {FOOTER_CREDIT}
+            </p>
+          </div>
         </footer>
       </div>
     );

@@ -37,19 +37,21 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
       aria-modal="true"
     >
       <div className="luxury-surface-elevated flex max-h-[88vh] w-full max-w-xl flex-col rounded-t-3xl sm:rounded-2xl">
-        <div className="flex items-center justify-between border-b theme-border px-5 py-4">
+        <div className="gold-card flex items-center justify-between rounded-t-3xl border-b-2 theme-border-strong px-5 py-4 sm:rounded-t-2xl">
           <div className="flex items-center gap-2.5">
-            <Wallet className="h-5 w-5 light-gold-text" />
+            <div className="gold-inner-dark flex h-10 w-10 items-center justify-center rounded-xl">
+              <Wallet className="h-5 w-5 light-gold-text" />
+            </div>
             <div>
-              <h3 className="text-base font-bold light-gold-text">{t.walletModalTitle}</h3>
-              <p className="text-xs text-[#CBD5E1]">{t.walletModalSubtitle}</p>
+              <h3 className="text-base font-extrabold text-[#071024]">{t.walletModalTitle}</h3>
+              <p className="text-xs font-semibold text-[#1E293B]">{t.walletModalSubtitle}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="theme-btn-outline flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl"
+            className="gold-inner-dark flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl light-gold-text"
           >
             <X className="h-4 w-4" />
           </button>
@@ -57,17 +59,17 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {unifiedCode && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border theme-border bg-[#091122]/80 px-4 py-3">
+            <div className="gold-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
               <div>
-                <div className="text-xs text-[#CBD5E1]">{t.unifiedCodeLabel}</div>
-                <div className="font-mono-num light-gold-text text-lg font-bold">
+                <div className="text-xs font-bold text-[#1E293B]">{t.unifiedCodeLabel}</div>
+                <div className="font-mono-num text-xl font-extrabold text-[#071024]">
                   {unifiedCode}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => copyValue('unified', unifiedCode)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg gold-gradient-bg px-3.5 py-2 text-xs font-bold"
+                className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold light-gold-text"
               >
                 {copiedId === 'unified' ? (
                   <>
@@ -87,26 +89,21 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
           {wallets.length === 0 ? (
             <p className="py-8 text-center text-sm text-[#94A3B8]">{t.noWalletsConfigured}</p>
           ) : (
-            <div className="divide-y theme-divider rounded-xl border theme-border bg-[#080F1E]/80">
+            <div className="space-y-3">
               {wallets.map((w) => {
                 const isExpanded = expandedId === w.id;
                 return (
-                  <div key={w.id} className="p-4">
+                  <div key={w.id} className="gold-card rounded-2xl p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex min-w-0 flex-1 items-center gap-3">
                         <WalletIconBadge icon={w.icon} name={w.name} />
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-bold text-[#F8FAFC]">{w.name}</div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#CBD5E1]">
-                            <span className="font-mono-num light-gold-text font-semibold">
+                          <div className="text-sm font-extrabold text-[#071024]">{w.name}</div>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1E293B]">
+                            <span className="font-mono-num rounded-md bg-[#071024] px-2 py-0.5 font-bold light-gold-text">
                               {w.code}
                             </span>
-                            {w.note && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="truncate">{w.note}</span>
-                              </>
-                            )}
+                            {w.note && <span className="truncate">{w.note}</span>}
                           </div>
                         </div>
                       </div>
@@ -115,7 +112,7 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
                         <button
                           type="button"
                           onClick={() => copyValue(w.id, w.code)}
-                          className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold light-gold-text"
+                          className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold light-gold-text"
                         >
                           {copiedId === w.id ? (
                             <>
@@ -133,20 +130,20 @@ export function WalletModal({open, onClose, lang, unifiedCode, wallets}: WalletM
                         <button
                           type="button"
                           onClick={() => setExpandedId(isExpanded ? null : w.id)}
-                          className="inline-flex min-h-[40px] items-center gap-1 rounded-lg gold-gradient-bg px-3 py-1.5 text-xs font-bold"
+                          className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold text-[#F8FAFC]"
                         >
                           <span>{isExpanded ? t.hideStepsBtn : t.stepsBtn}</span>
                           {isExpanded ? (
-                            <ChevronUp className="h-3.5 w-3.5" />
+                            <ChevronUp className="h-3.5 w-3.5 light-gold-text" />
                           ) : (
-                            <ChevronDown className="h-3.5 w-3.5" />
+                            <ChevronDown className="h-3.5 w-3.5 light-gold-text" />
                           )}
                         </button>
                       </div>
                     </div>
 
                     {isExpanded && w.steps.length > 0 && (
-                      <ol className="mt-3 space-y-1.5 border-t theme-divider pt-3 text-xs leading-relaxed text-[#CBD5E1]">
+                      <ol className="gold-inner-dark mt-3 space-y-2 rounded-xl p-3.5 text-xs leading-relaxed text-[#E2E8F0]">
                         {w.steps.map((step, i) => (
                           <li key={i} className="flex gap-2">
                             <span className="font-mono-num light-gold-text font-bold">

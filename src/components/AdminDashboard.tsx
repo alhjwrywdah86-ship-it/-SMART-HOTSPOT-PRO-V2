@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUp,
   BarChart3,
+  BookOpen,
   Check,
   Copy,
   CreditCard,
@@ -12,8 +13,10 @@ import {
   Layers,
   Lock,
   LogOut,
+  MapPin,
   Palette,
   Pencil,
+  Phone,
   Plus,
   Printer,
   RefreshCw,
@@ -21,7 +24,6 @@ import {
   Save,
   Search,
   Server,
-  Settings,
   ShieldCheck,
   Sparkles,
   Star,
@@ -66,25 +68,26 @@ import {WALLET_ICON_PRESETS, WalletIconBadge} from './WalletIconBadge';
 
 type AdminTab =
   | 'overview'
-  | 'theme'
   | 'identity'
   | 'wallets'
   | 'packages'
+  | 'pos'
+  | 'features'
   | 'cards'
   | 'integrations';
 
 const BG_PRESETS = [
-  {id: 'navy', labelAr: 'كحلي عميق (افتراضي)', labelEn: 'Deep Navy (Default)', bg: '#0A1120', surface: '#111B33'},
-  {id: 'charcoal', labelAr: 'فحمي أنيق', labelEn: 'Charcoal Slate', bg: '#12151C', surface: '#1C2230'},
-  {id: 'indigo', labelAr: 'نيلي ليلي', labelEn: 'Midnight Indigo', bg: '#0E0D24', surface: '#17163B'},
-  {id: 'obsidian', labelAr: 'أوبسيديان داكن', labelEn: 'Obsidian Dark', bg: '#070709', surface: '#121218'},
+  {id: 'royal-navy', labelAr: 'كحلي ملكي (افتراضي)', labelEn: 'Royal Navy (Default)', bg: '#0B152B', surface: '#122142'},
+  {id: 'charcoal', labelAr: 'فحمي أنيق', labelEn: 'Charcoal Slate', bg: '#111827', surface: '#1E293B'},
+  {id: 'indigo', labelAr: 'نيلي ليلي', labelEn: 'Midnight Indigo', bg: '#13112E', surface: '#1F1B4B'},
+  {id: 'obsidian', labelAr: 'داكن عميق', labelEn: 'Deep Dark', bg: '#070B16', surface: '#10182C'},
 ];
 
 const GOLD_PRESETS = [
-  {id: 'champagne', labelAr: 'ذهبي فاتح (افتراضي)', labelEn: 'Light Gold (Default)', hex: '#F7DF8E'},
-  {id: 'bright', labelAr: 'ذهبي مضيء', labelEn: 'Bright Gold', hex: '#FCE9A6'},
-  {id: 'warm', labelAr: 'ذهبي دافئ', labelEn: 'Warm Gold', hex: '#FFE07D'},
-  {id: 'classic', labelAr: 'ذهبي كلاسيكي', labelEn: 'Classic Gold', hex: '#E6C25A'},
+  {id: 'bright-gold', labelAr: 'ذهبي ناصع (افتراضي)', labelEn: 'Bright Gold (Default)', hex: '#FACC15'},
+  {id: 'luminous', labelAr: 'ذهبي مشرق ساطع', labelEn: 'Luminous Gold', hex: '#FDE047'},
+  {id: 'amber-gold', labelAr: 'ذهبي دافئ غني', labelEn: 'Rich Amber Gold', hex: '#F59E0B'},
+  {id: 'champagne', labelAr: 'ذهبي فاتح ناعم', labelEn: 'Soft Light Gold', hex: '#F7DF8E'},
 ];
 
 export function AdminDashboard() {
@@ -345,8 +348,8 @@ export function AdminDashboard() {
       ...effectiveTheme,
       ...patch,
     };
-    if (patch.borderPreset === 'blue') merged.borderColor = '#3B82F6';
-    else if (patch.borderPreset === 'red') merged.borderColor = '#EF4444';
+    if (patch.borderPreset === 'blue') merged.borderColor = '#2563EB';
+    else if (patch.borderPreset === 'red') merged.borderColor = '#DC2626';
     setNetwork({...network, theme: merged});
   };
 
@@ -808,21 +811,23 @@ export function AdminDashboard() {
           /* Authenticated Multi-Tenant Console */
           <div className="space-y-6">
             {/* Console Sub-bar */}
-            <div className="luxury-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4">
+            <div className="gold-card flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4">
               <div>
-                <div className="flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
-                  <span className="light-gold-text">{network.name}</span>
+                <div className="flex items-center gap-2 text-base font-extrabold text-[#071024]">
+                  <span>{network.name}</span>
                   <span className="opacity-50">·</span>
-                  <span className="font-mono-num text-xs text-[#CBD5E1]">?net={network.slug}</span>
+                  <span className="font-mono-num rounded-md bg-[#071024] px-2 py-0.5 text-xs light-gold-text">
+                    ?net={network.slug}
+                  </span>
                 </div>
-                <div className="mt-0.5 text-xs text-[#94A3B8]">{ownerEmail}</div>
+                <div className="mt-1 text-xs font-semibold text-[#1E293B]">{ownerEmail}</div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={applyStarterTemplate}
-                  className="theme-btn-outline light-gold-text inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                  className="gold-inner-dark light-gold-text inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{isAr ? 'تعبئة قوالب البداية' : 'Load Starter Template'}</span>
@@ -831,7 +836,7 @@ export function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => setResetConfirmOpen(true)}
-                  className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#F8FAFC]"
+                  className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-[#F8FAFC]"
                 >
                   <RotateCcw className="h-3.5 w-3.5 light-gold-text" />
                   <span>{isAr ? 'العودة للوضع الافتراضي' : 'Reset to Default'}</span>
@@ -841,7 +846,7 @@ export function AdminDashboard() {
                   href={`./index.html?net=${encodeURIComponent(network.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#F8FAFC]"
+                  className="gold-inner-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-[#F8FAFC]"
                 >
                   <ExternalLink className="h-3.5 w-3.5 light-gold-text" />
                   <span>{isAr ? 'معاينة بوابة المشترك' : 'Preview Portal'}</span>
@@ -853,7 +858,7 @@ export function AdminDashboard() {
                     setToken('');
                     setNetwork(null);
                   }}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-red-500/40 bg-red-950/35 px-3.5 py-2 text-xs font-semibold text-red-200 hover:bg-red-900/45"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border-2 border-red-600 bg-red-950/90 px-3.5 py-2 text-xs font-bold text-red-100 hover:bg-red-900"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span>{isAr ? 'خروج' : 'Sign Out'}</span>
@@ -861,16 +866,17 @@ export function AdminDashboard() {
               </div>
             </div>
 
-            {/* Navigation Tabs */}
-            <nav className="luxury-surface flex flex-wrap gap-1.5 rounded-2xl p-1.5">
+            {/* Organized Multi-Tab Navigation */}
+            <nav className="luxury-surface flex flex-wrap gap-2 rounded-2xl p-2">
               {(
                 [
                   {id: 'overview', icon: BarChart3, label: isAr ? 'الإحصائيات والتقارير' : 'Overview'},
-                  {id: 'theme', icon: Palette, label: isAr ? 'الألوان والمظهر' : 'Colors & Theme'},
-                  {id: 'identity', icon: Settings, label: isAr ? 'الهوية والدعم والإعلانات' : 'Identity & Support'},
-                  {id: 'wallets', icon: Wallet, label: isAr ? 'المحافظ الإلكترونية' : 'E-Wallets'},
-                  {id: 'packages', icon: Layers, label: isAr ? 'الباقات ونقاط البيع' : 'Packages & POS'},
-                  {id: 'cards', icon: CreditCard, label: isAr ? 'إدارة وتوليد الكروت' : 'Voucher Cards'},
+                  {id: 'identity', icon: Palette, label: isAr ? 'الهوية والألوان' : 'Identity & Colors'},
+                  {id: 'wallets', icon: Wallet, label: isAr ? 'المحافظ وشراء الكروت' : 'Wallets & Purchase'},
+                  {id: 'packages', icon: Layers, label: isAr ? 'الأسعار والباقات' : 'Prices & Packages'},
+                  {id: 'pos', icon: MapPin, label: isAr ? 'نقاط البيع' : 'Points of Sale'},
+                  {id: 'features', icon: Sparkles, label: isAr ? 'بيانات البطاقات والمزايا والدعم' : 'Cards, Features & Support'},
+                  {id: 'cards', icon: CreditCard, label: isAr ? 'إدارة الكروت' : 'Voucher Cards'},
                   {id: 'integrations', icon: Server, label: isAr ? 'Supabase و MikroTik' : 'Integrations'},
                 ] as const
               ).map((tab) => {
@@ -881,10 +887,10 @@ export function AdminDashboard() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap ${
+                    className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold transition-all whitespace-nowrap ${
                       active
-                        ? 'gold-gradient-bg'
-                        : 'text-[#CBD5E1] hover:bg-white/5 hover:text-[#F8FAFC]'
+                        ? 'gold-gradient-bg shadow-md'
+                        : 'theme-btn-outline text-[#CBD5E1] hover:light-gold-text'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -898,53 +904,53 @@ export function AdminDashboard() {
             {activeTab === 'overview' && (
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                  <div className="luxury-surface rounded-2xl p-5">
-                    <div className="text-xs text-[#CBD5E1]">
+                  <div className="gold-card rounded-2xl p-5">
+                    <div className="text-xs font-bold text-[#1E293B]">
                       {isAr ? 'إجمالي الكروت' : 'Total Cards'}
                     </div>
-                    <div className="font-mono-num mt-2 text-3xl font-extrabold text-[#F8FAFC]">
+                    <div className="font-mono-num mt-2 text-3xl font-extrabold text-[#071024]">
                       {stats.totalCards}
                     </div>
                   </div>
-                  <div className="luxury-surface rounded-2xl p-5">
-                    <div className="text-xs text-[#CBD5E1]">
+                  <div className="gold-card rounded-2xl p-5">
+                    <div className="text-xs font-bold text-[#1E293B]">
                       {isAr ? 'الكروت المتاحة' : 'Available Cards'}
                     </div>
-                    <div className="font-mono-num mt-2 text-3xl font-extrabold text-emerald-400">
+                    <div className="font-mono-num gold-inner-dark mt-2 inline-block rounded-xl px-3 py-1 text-2xl font-extrabold text-emerald-400">
                       {stats.availableCards}
                     </div>
                   </div>
-                  <div className="luxury-surface rounded-2xl p-5">
-                    <div className="text-xs text-[#CBD5E1]">
+                  <div className="gold-card rounded-2xl p-5">
+                    <div className="text-xs font-bold text-[#1E293B]">
                       {isAr ? 'الكروت المستخدمة' : 'Used Cards'}
                     </div>
-                    <div className="font-mono-num light-gold-text mt-2 text-3xl font-extrabold">
+                    <div className="font-mono-num mt-2 text-3xl font-extrabold text-[#071024]">
                       {stats.usedCards}
                     </div>
                   </div>
-                  <div className="luxury-surface rounded-2xl p-5">
-                    <div className="text-xs text-[#CBD5E1]">
+                  <div className="gold-card rounded-2xl p-5">
+                    <div className="text-xs font-bold text-[#1E293B]">
                       {isAr ? 'إجمالي المبيعات' : 'Total Sales'}
                     </div>
-                    <div className="font-mono-num mt-2 text-3xl font-extrabold gold-gradient-text">
+                    <div className="font-mono-num gold-inner-dark light-gold-text mt-2 inline-block rounded-xl px-3 py-1 text-xl font-extrabold">
                       {stats.totalSales} {stats.currency}
                     </div>
                   </div>
                 </div>
 
-                <div className="luxury-surface flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+                <div className="gold-card flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
                   <div className="min-w-0">
-                    <div className="light-gold-text text-xs font-semibold">
+                    <div className="text-xs font-extrabold text-[#1E293B]">
                       {isAr ? 'رابط بوابة المشترك الخاصة بشبكتك' : 'Your Tenant Subscriber Portal Link'}
                     </div>
-                    <div className="font-mono-num mt-1 truncate text-sm text-[#F8FAFC]">
+                    <div className="font-mono-num mt-1 truncate text-sm font-bold text-[#071024]">
                       {subscriberUrl}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyValue('sub-url', subscriberUrl)}
-                    className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-bold"
+                    className="gold-inner-dark light-gold-text inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl px-4 text-xs font-extrabold"
                   >
                     {copiedId === 'sub-url' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                     <span>{copiedId === 'sub-url' ? (isAr ? 'تم النسخ' : 'Copied') : (isAr ? 'نسخ الرابط' : 'Copy Link')}</span>
@@ -959,7 +965,7 @@ export function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => void refreshDashboard(token)}
-                      className="light-gold-text inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold hover:underline"
+                      className="theme-btn-outline light-gold-text inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       <span>{isAr ? 'تحديث' : 'Refresh'}</span>
@@ -974,7 +980,7 @@ export function AdminDashboard() {
                     <div className="overflow-x-auto">
                       <table className="w-full text-start text-xs">
                         <thead>
-                          <tr className="border-b theme-border text-[#CBD5E1]">
+                          <tr className="border-b-2 theme-border-strong text-[#CBD5E1]">
                             <th className="py-2.5 pe-3 text-start">{isAr ? 'النوع' : 'Event'}</th>
                             <th className="py-2.5 pe-3 text-start">{isAr ? 'الكرت / الدفعة' : 'Card / Batch'}</th>
                             <th className="py-2.5 pe-3 text-start">{isAr ? 'السرعة' : 'Speed'}</th>
@@ -1014,509 +1020,386 @@ export function AdminDashboard() {
               </div>
             )}
 
-            {/* TAB 2: COLORS & THEME STUDIO */}
-            {activeTab === 'theme' && (
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                <div className="luxury-surface space-y-6 rounded-2xl p-6 lg:col-span-7">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <h2 className="light-gold-text text-lg font-bold">
-                        {isAr ? 'تخصيص الألوان والخلفيات والحواف' : 'Colors, Backgrounds & Borders'}
-                      </h2>
-                      <p className="mt-0.5 text-xs text-[#CBD5E1]">
-                        {isAr
-                          ? 'تنعكس الألوان مباشرة على المعاينة وتُحفظ لبوابة المشتركين.'
-                          : 'Changes preview live and save directly to your subscriber portal.'}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setResetConfirmOpen(true)}
-                        className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5 light-gold-text" />
-                        <span>{isAr ? 'الوضع الافتراضي' : 'Default'}</span>
-                      </button>
-                      <button
-                        type="button"
-                        disabled={saving}
-                        onClick={() => void handleSaveNetwork()}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-bold"
-                      >
-                        <Save className="h-4 w-4" />
-                        <span>{saving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : (isAr ? 'حفظ الألوان' : 'Save Theme')}</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Background Presets + Pickers */}
-                  <div className="space-y-3 border-t theme-divider pt-4">
-                    <div className="text-xs font-bold text-[#F8FAFC]">
-                      {isAr ? '1. لون الخلفية الرئيسية والبطاقات' : '1. Main Background & Card Surface'}
-                    </div>
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                      {BG_PRESETS.map((preset) => {
-                        const selected =
-                          effectiveTheme.bgColor.toLowerCase() === preset.bg.toLowerCase();
-                        return (
-                          <button
-                            key={preset.id}
-                            type="button"
-                            onClick={() =>
-                              updateThemeField({bgColor: preset.bg, surfaceColor: preset.surface})
-                            }
-                            className={`flex flex-col items-start gap-2 rounded-xl border p-3 text-start text-xs transition-all ${
-                              selected
-                                ? 'theme-border-strong bg-white/10 font-bold'
-                                : 'theme-border bg-[#080F1E]/60 hover:bg-white/5'
-                            }`}
-                          >
-                            <div className="flex items-center gap-1.5">
-                              <span
-                                className="h-4 w-4 rounded-full border border-white/25"
-                                style={{backgroundColor: preset.bg}}
-                              />
-                              <span
-                                className="h-4 w-4 rounded-full border border-white/25"
-                                style={{backgroundColor: preset.surface}}
-                              />
-                            </div>
-                            <span>{isAr ? preset.labelAr : preset.labelEn}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-                      <label className="flex items-center justify-between gap-3 rounded-xl border theme-border bg-[#080F1E]/70 px-3.5 py-2.5 text-xs">
-                        <span>{isAr ? 'منتقي لون الخلفية' : 'Custom Background'}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono-num text-[#CBD5E1]">
-                            {effectiveTheme.bgColor}
-                          </span>
-                          <input
-                            type="color"
-                            value={effectiveTheme.bgColor}
-                            onChange={(e) => updateThemeField({bgColor: e.target.value})}
-                            className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
-                          />
-                        </div>
-                      </label>
-
-                      <label className="flex items-center justify-between gap-3 rounded-xl border theme-border bg-[#080F1E]/70 px-3.5 py-2.5 text-xs">
-                        <span>{isAr ? 'منتقي لون البطاقات' : 'Custom Card Surface'}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono-num text-[#CBD5E1]">
-                            {effectiveTheme.surfaceColor}
-                          </span>
-                          <input
-                            type="color"
-                            value={effectiveTheme.surfaceColor}
-                            onChange={(e) => updateThemeField({surfaceColor: e.target.value})}
-                            className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
-                          />
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-
-                  {/* Light Gold Picker */}
-                  <div className="space-y-3 border-t theme-divider pt-4">
-                    <div className="text-xs font-bold text-[#F8FAFC]">
-                      {isAr ? '2. درجة الذهبي الفاتح للعناوين والعناصر المميزة' : '2. Light Gold Tone for Headings & Highlights'}
-                    </div>
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                      {GOLD_PRESETS.map((g) => {
-                        const selected =
-                          effectiveTheme.lightGoldColor.toLowerCase() === g.hex.toLowerCase();
-                        return (
-                          <button
-                            key={g.id}
-                            type="button"
-                            onClick={() => updateThemeField({lightGoldColor: g.hex})}
-                            className={`flex items-center gap-2 rounded-xl border p-3 text-start text-xs ${
-                              selected
-                                ? 'theme-border-strong bg-white/10 font-bold'
-                                : 'theme-border bg-[#080F1E]/60 hover:bg-white/5'
-                            }`}
-                          >
-                            <span
-                              className="h-4 w-4 shrink-0 rounded-full border border-black/30"
-                              style={{backgroundColor: g.hex}}
-                            />
-                            <span className="truncate">{isAr ? g.labelAr : g.labelEn}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <label className="flex max-w-xs items-center justify-between gap-3 rounded-xl border theme-border bg-[#080F1E]/70 px-3.5 py-2.5 text-xs">
-                      <span>{isAr ? 'منتقي درجة الذهبي الفاتح' : 'Custom Light Gold'}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono-num text-[#CBD5E1]">
-                          {effectiveTheme.lightGoldColor}
-                        </span>
-                        <input
-                          type="color"
-                          value={effectiveTheme.lightGoldColor}
-                          onChange={(e) => updateThemeField({lightGoldColor: e.target.value})}
-                          className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
-                        />
-                      </div>
-                    </label>
-                  </div>
-
-                  {/* Border Style (Blue / Red / Custom) */}
-                  <div className="space-y-3 border-t theme-divider pt-4">
-                    <div className="text-xs font-bold text-[#F8FAFC]">
-                      {isAr ? '3. لون حواف البطاقات والأزرار والقوائم' : '3. Cards, Buttons & Menus Border Accent'}
-                    </div>
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                      {(
-                        [
-                          {id: 'blue', labelAr: 'حواف زرقاء (Blue)', labelEn: 'Blue Borders', hex: '#3B82F6'},
-                          {id: 'red', labelAr: 'حواف حمراء (Red)', labelEn: 'Red Borders', hex: '#EF4444'},
-                          {id: 'custom', labelAr: 'لون حواف مخصّص', labelEn: 'Custom Border Color', hex: effectiveTheme.borderColor},
-                        ] as Array<{id: BorderPreset; labelAr: string; labelEn: string; hex: string}>
-                      ).map((opt) => {
-                        const active = effectiveTheme.borderPreset === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            onClick={() =>
-                              updateThemeField({
-                                borderPreset: opt.id,
-                                borderColor: opt.hex,
-                              })
-                            }
-                            className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-xs font-bold ${
-                              active
-                                ? 'theme-border-strong bg-white/10'
-                                : 'theme-border bg-[#080F1E]/60 hover:bg-white/5'
-                            }`}
-                          >
-                            <span
-                              className="h-4 w-4 rounded-full"
-                              style={{backgroundColor: opt.hex}}
-                            />
-                            <span>{isAr ? opt.labelAr : opt.labelEn}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <label className="flex max-w-xs items-center justify-between gap-3 rounded-xl border theme-border bg-[#080F1E]/70 px-3.5 py-2.5 text-xs">
-                      <span>{isAr ? 'منتقي لون الحواف المخصّص' : 'Custom Border Picker'}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono-num text-[#CBD5E1]">
-                          {effectiveTheme.borderColor}
-                        </span>
-                        <input
-                          type="color"
-                          value={effectiveTheme.borderColor}
-                          onChange={(e) =>
-                            updateThemeField({
-                              borderPreset: 'custom',
-                              borderColor: e.target.value,
-                            })
-                          }
-                          className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
-                        />
-                      </div>
-                    </label>
-                  </div>
-                </div>
-
-                {/* Live Theme Preview Panel */}
-                <div className="luxury-surface-elevated flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
-                  <div className="space-y-4">
-                    <div className="text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'معاينة فورية لشكل البوابة' : 'Live Portal Appearance Preview'}
-                    </div>
-
-                    <div className="luxury-surface rounded-2xl p-5 space-y-4">
+            {/* TAB 2: IDENTITY, LOGO & COLORS CUSTOMIZER */}
+            {activeTab === 'identity' && (
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  {/* Color & Border Studio */}
+                  <div className="luxury-surface space-y-6 rounded-2xl p-6 lg:col-span-7">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <div className="font-display text-lg font-bold gold-gradient-text">
-                          {network.name}
-                        </div>
-                        <p className="light-gold-text mt-0.5 text-xs font-semibold">
-                          {network.tagline || (isAr ? 'عنوان فرعي بالذهبي الفاتح' : 'Light Gold Subtitle')}
+                        <h2 className="light-gold-text text-lg font-extrabold">
+                          {isAr
+                            ? 'تخصيص الألوان والخلفيات والبطاقات الذهبية والحواف'
+                            : 'Background, Bright Gold & Blue/Red Borders'}
+                        </h2>
+                        <p className="mt-0.5 text-xs text-[#CBD5E1]">
+                          {isAr
+                            ? 'تطبيق فوري على البطاقات والأزرار والقوائم مع حفظ الإعدادات لبوابة المشترك.'
+                            : 'Applies immediately across cards, buttons & menus and saves directly to your portal.'}
                         </p>
                       </div>
-
-                      <input
-                        type="text"
-                        readOnly
-                        value="48291053"
-                        className="theme-input font-mono-num light-gold-text min-h-[44px] w-full rounded-xl px-3 text-center text-base font-bold tracking-widest"
-                      />
-
-                      <select
-                        disabled
-                        className="theme-input min-h-[42px] w-full rounded-xl px-3 text-xs"
-                      >
-                        <option>{STANDARD_SPEED_TIERS[3].ar}</option>
-                      </select>
-
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          className="min-h-[42px] rounded-xl gold-gradient-bg text-xs font-bold"
+                          onClick={() => setResetConfirmOpen(true)}
+                          className="theme-btn-outline inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
                         >
-                          {isAr ? 'زر رئيسي' : 'Primary Action'}
+                          <RotateCcw className="h-3.5 w-3.5 light-gold-text" />
+                          <span>{isAr ? 'العودة للوضع الافتراضي' : 'Reset Default'}</span>
                         </button>
                         <button
                           type="button"
-                          className="theme-btn-outline light-gold-text min-h-[42px] rounded-xl text-xs font-bold"
+                          disabled={saving}
+                          onClick={() => void handleSaveNetwork()}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-extrabold"
                         >
-                          {isAr ? 'زر بحواف' : 'Bordered Button'}
+                          <Save className="h-4 w-4" />
+                          <span>{saving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : (isAr ? 'حفظ الألوان' : 'Save Colors')}</span>
                         </button>
                       </div>
                     </div>
+
+                    {/* Background Presets + Pickers */}
+                    <div className="space-y-3 border-t theme-divider pt-4">
+                      <div className="text-xs font-bold text-[#F8FAFC]">
+                        {isAr ? '1. لون الخلفية الرئيسية' : '1. Main Portal Background'}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        {BG_PRESETS.map((preset) => {
+                          const selected =
+                            effectiveTheme.bgColor.toLowerCase() === preset.bg.toLowerCase();
+                          return (
+                            <button
+                              key={preset.id}
+                              type="button"
+                              onClick={() =>
+                                updateThemeField({bgColor: preset.bg, surfaceColor: preset.surface})
+                              }
+                              className={`flex flex-col items-start gap-2 rounded-xl border-2 p-3 text-start text-xs transition-all ${
+                                selected
+                                  ? 'gold-card font-extrabold'
+                                  : 'theme-border bg-[#080F1E]/70 text-[#E2E8F0] hover:bg-white/5'
+                              }`}
+                            >
+                              <div className="flex items-center gap-1.5">
+                                <span
+                                  className="h-4 w-4 rounded-full border border-white/40"
+                                  style={{backgroundColor: preset.bg}}
+                                />
+                                <span
+                                  className="h-4 w-4 rounded-full border border-white/40"
+                                  style={{backgroundColor: preset.surface}}
+                                />
+                              </div>
+                              <span>{isAr ? preset.labelAr : preset.labelEn}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+                        <label className="theme-input flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs">
+                          <span>{isAr ? 'منتقي لون الخلفية' : 'Custom Background'}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono-num text-[#CBD5E1]">
+                              {effectiveTheme.bgColor}
+                            </span>
+                            <input
+                              type="color"
+                              value={effectiveTheme.bgColor}
+                              onChange={(e) => updateThemeField({bgColor: e.target.value})}
+                              className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
+                            />
+                          </div>
+                        </label>
+
+                        <label className="theme-input flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs">
+                          <span>{isAr ? 'منتقي لون اللوحات الداكنة' : 'Dark Panel Surface'}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono-num text-[#CBD5E1]">
+                              {effectiveTheme.surfaceColor}
+                            </span>
+                            <input
+                              type="color"
+                              value={effectiveTheme.surfaceColor}
+                              onChange={(e) => updateThemeField({surfaceColor: e.target.value})}
+                              className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
+                            />
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Bright Gold Picker */}
+                    <div className="space-y-3 border-t theme-divider pt-4">
+                      <div className="text-xs font-bold text-[#F8FAFC]">
+                        {isAr ? '2. درجة الذهبي الناصع للبطاقات والأزرار' : '2. Bright Gold Tone for Cards & Buttons'}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        {GOLD_PRESETS.map((g) => {
+                          const selected =
+                            effectiveTheme.lightGoldColor.toLowerCase() === g.hex.toLowerCase();
+                          return (
+                            <button
+                              key={g.id}
+                              type="button"
+                              onClick={() => updateThemeField({lightGoldColor: g.hex})}
+                              className={`flex items-center gap-2 rounded-xl border-2 p-3 text-start text-xs ${
+                                selected
+                                  ? 'gold-card font-extrabold'
+                                  : 'theme-border bg-[#080F1E]/70 text-[#E2E8F0] hover:bg-white/5'
+                              }`}
+                            >
+                              <span
+                                className="h-4 w-4 shrink-0 rounded-full border border-black/40"
+                                style={{backgroundColor: g.hex}}
+                              />
+                              <span className="truncate">{isAr ? g.labelAr : g.labelEn}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <label className="theme-input flex max-w-xs items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs">
+                        <span>{isAr ? 'منتقي درجة الذهبي الناصع' : 'Custom Bright Gold'}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono-num text-[#CBD5E1]">
+                            {effectiveTheme.lightGoldColor}
+                          </span>
+                          <input
+                            type="color"
+                            value={effectiveTheme.lightGoldColor}
+                            onChange={(e) => updateThemeField({lightGoldColor: e.target.value})}
+                            className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
+                          />
+                        </div>
+                      </label>
+                    </div>
+
+                    {/* Border Style (Blue / Red / Custom) */}
+                    <div className="space-y-3 border-t theme-divider pt-4">
+                      <div className="text-xs font-bold text-[#F8FAFC]">
+                        {isAr ? '3. اختيار حواف البطاقات والقوائم (أزرق / أحمر / مخصّص)' : '3. Card & Menu Borders (Blue / Red / Custom)'}
+                      </div>
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                        {(
+                          [
+                            {id: 'blue', labelAr: 'حواف زرقاء (Blue)', labelEn: 'Blue Borders', hex: '#2563EB'},
+                            {id: 'red', labelAr: 'حواف حمراء (Red)', labelEn: 'Red Borders', hex: '#DC2626'},
+                            {id: 'custom', labelAr: 'لون حواف مخصّص', labelEn: 'Custom Border Color', hex: effectiveTheme.borderColor},
+                          ] as Array<{id: BorderPreset; labelAr: string; labelEn: string; hex: string}>
+                        ).map((opt) => {
+                          const active = effectiveTheme.borderPreset === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() =>
+                                updateThemeField({
+                                  borderPreset: opt.id,
+                                  borderColor: opt.hex,
+                                })
+                              }
+                              className={`flex items-center gap-2.5 rounded-xl border-2 p-3.5 text-xs font-extrabold ${
+                                active
+                                  ? 'gold-card'
+                                  : 'theme-border bg-[#080F1E]/70 text-[#E2E8F0] hover:bg-white/5'
+                              }`}
+                            >
+                              <span
+                                className="h-4 w-4 rounded-full border border-white/40"
+                                style={{backgroundColor: opt.hex}}
+                              />
+                              <span>{isAr ? opt.labelAr : opt.labelEn}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <label className="theme-input flex max-w-xs items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs">
+                        <span>{isAr ? 'منتقي لون الحواف المخصّص' : 'Custom Border Picker'}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono-num text-[#CBD5E1]">
+                            {effectiveTheme.borderColor}
+                          </span>
+                          <input
+                            type="color"
+                            value={effectiveTheme.borderColor}
+                            onChange={(e) =>
+                              updateThemeField({
+                                borderPreset: 'custom',
+                                borderColor: e.target.value,
+                              })
+                            }
+                            className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"
+                          />
+                        </div>
+                      </label>
+                    </div>
                   </div>
 
-                  <p className="mt-4 text-xs leading-relaxed text-[#94A3B8]">
-                    {isAr
-                      ? 'تُطبق هذه الألوان والحواف على بطاقات الدخول، المحافظ، الباقات، القوائم المنسدلة، ونوافذ الخيارات المتقدمة.'
-                      : 'Applied across login cards, wallets, packages, dropdowns, and advanced option panels.'}
-                  </p>
+                  {/* Live Bright Gold + Border Preview */}
+                  <div className="luxury-surface-elevated flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+                    <div className="space-y-4">
+                      <div className="text-xs font-bold light-gold-text">
+                        {isAr ? 'معاينة فورية لشكل البطاقات الذهبية والحواف' : 'Live Bright Gold & Border Preview'}
+                      </div>
+
+                      <div className="gold-card rounded-2xl p-5 space-y-3.5">
+                        <div>
+                          <div className="font-display text-lg font-extrabold text-[#071024]">
+                            {network.name}
+                          </div>
+                          <p className="mt-0.5 text-xs font-bold text-[#1E293B]">
+                            {network.tagline || (isAr ? 'بطاقة ذهبية ناصعة بحواف بارزة' : 'Bright Gold card with bold border')}
+                          </p>
+                        </div>
+
+                        <input
+                          type="text"
+                          readOnly
+                          value="48291053"
+                          className="theme-input font-mono-num light-gold-text min-h-[44px] w-full rounded-xl px-3 text-center text-base font-extrabold tracking-widest"
+                        />
+
+                        <select
+                          disabled
+                          className="theme-input min-h-[42px] w-full rounded-xl px-3 text-xs font-bold"
+                        >
+                          <option>{STANDARD_SPEED_TIERS[3].ar}</option>
+                        </select>
+
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            className="gold-inner-dark light-gold-text min-h-[42px] rounded-xl text-xs font-extrabold"
+                          >
+                            {isAr ? 'دخول بالكرت' : 'Card Login'}
+                          </button>
+                          <button
+                            type="button"
+                            className="theme-btn-outline min-h-[42px] rounded-xl text-xs font-bold"
+                          >
+                            {isAr ? 'شراء عبر المحافظ' : 'Buy via Wallets'}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="gold-glow-footer rounded-xl px-3 py-2 text-center text-[11px] font-extrabold text-[#071024]">
+                        {isAr ? 'معاينة التذييل الذهبي المتوهج' : 'Glowing Gold Footer Preview'}
+                      </div>
+                    </div>
+
+                    <p className="mt-4 text-xs leading-relaxed text-[#94A3B8]">
+                      {isAr
+                        ? 'تُطبق الألوان والحواف فوراً على بطاقات الواجهة الرئيسية والأزرار والقوائم والتذييل الذهبي المتوهج.'
+                        : 'Applied instantly to subscriber portal cards, buttons, menus, and glowing gold footer.'}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            )}
 
-            {/* TAB 3: NETWORK IDENTITY, SUPPORT, CONTINUE & ADS */}
-            {activeTab === 'identity' && (
-              <div className="luxury-surface space-y-5 rounded-2xl p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="light-gold-text text-lg font-bold">
-                    {isAr
-                      ? 'هوية الشبكة، خدمة العملاء، رسالة المتابعة والإعلانات'
-                      : 'Network Identity, Support, Resume Message & Ads'}
-                  </h2>
-                  <button
-                    type="button"
-                    disabled={saving}
-                    onClick={() => void handleSaveNetwork()}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-bold"
-                  >
-                    <Save className="h-4 w-4" />
-                    <span>{saving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : (isAr ? 'حفظ التغييرات' : 'Save Changes')}</span>
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'معرّف الشبكة (?net=...)' : 'Network Slug (?net=...)'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.slug}
-                      onChange={(e) =>
-                        setNetwork({
-                          ...network,
-                          slug: e.target.value.replace(/[^a-zA-Z0-9_-]/g, ''),
-                        })
-                      }
-                      className="theme-input font-mono-num light-gold-text min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'اسم الشبكة' : 'Network Name'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.name}
-                      onChange={(e) => setNetwork({...network, name: e.target.value})}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'العبارة التعريفية' : 'Tagline'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.tagline}
-                      onChange={(e) => setNetwork({...network, tagline: e.target.value})}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'رقم خدمة العملاء / واتساب' : 'Support Phone / WhatsApp'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.supportPhone}
-                      onChange={(e) => setNetwork({...network, supportPhone: e.target.value})}
-                      className="theme-input font-mono-num min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'ساعات عمل الدعم الفني' : 'Support Working Hours'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.supportHours || ''}
-                      onChange={(e) => setNetwork({...network, supportHours: e.target.value})}
-                      placeholder={isAr ? 'مثال: 8 صباحاً - 11 مساءً' : 'e.g. 8:00 AM - 11:00 PM'}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'رسالة خدمة العملاء' : 'Support Card Message'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.supportMessage || ''}
-                      onChange={(e) => setNetwork({...network, supportMessage: e.target.value})}
-                      placeholder={isAr ? 'نص توضيحي داخل بطاقة الدعم...' : 'Support message...'}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                    {isAr ? 'الرسالة الترحيبية' : 'Welcome Message'}
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={network.welcomeMessage}
-                    onChange={(e) => setNetwork({...network, welcomeMessage: e.target.value})}
-                    className="theme-input w-full rounded-xl p-3 text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                    {isAr ? 'العبارة الدينية / بطاقة آية أو ذكر أو توعية' : 'Religious / Awareness Card'}
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={network.religiousCard}
-                    onChange={(e) => setNetwork({...network, religiousCard: e.target.value})}
-                    className="theme-input w-full rounded-xl p-3 text-sm"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 border-t theme-divider pt-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'عنوان بطاقة «أكمل من حيث توقفت»' : 'Continue Section Title'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.continueTitle || ''}
-                      onChange={(e) => setNetwork({...network, continueTitle: e.target.value})}
-                      placeholder={isAr ? 'أكمل من حيث توقفت' : 'Continue Where You Left Off'}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'رسالة بطاقة «أكمل من حيث توقفت»' : 'Continue Section Message'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.continueMessage || ''}
-                      onChange={(e) => setNetwork({...network, continueMessage: e.target.value})}
-                      placeholder={isAr ? 'رسالة تذكيرية للمشترك...' : 'Short resume note...'}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'نص بنر العروض / الإعلان' : 'Promo Banner / Ad Text'}
-                    </label>
-                    <input
-                      type="text"
-                      value={network.promoBannerText}
-                      onChange={(e) => setNetwork({...network, promoBannerText: e.target.value})}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
-                      {isAr ? 'رابط العرض (اختياري https://...)' : 'Promo Banner URL (optional)'}
-                    </label>
-                    <input
-                      type="url"
-                      value={network.promoBannerUrl}
-                      onChange={(e) => setNetwork({...network, promoBannerUrl: e.target.value})}
-                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
-                    />
-                  </div>
-                </div>
-
-                {/* Logo Upload */}
-                <div className="flex flex-wrap items-center gap-4 border-t theme-divider pt-4">
-                  {network.logoUrl && (
-                    <img
-                      src={network.logoUrl}
-                      alt={network.name}
-                      className="h-16 w-16 rounded-2xl border theme-border object-cover"
-                    />
-                  )}
-                  <label className="theme-btn-outline light-gold-text inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 text-xs font-bold">
-                    <ImagePlus className="h-4 w-4" />
-                    <span>{isAr ? 'رفع شعار الشبكة' : 'Upload Network Logo'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleLogoUpload}
-                      className="sr-only"
-                    />
-                  </label>
-                  {network.logoUrl && (
+                {/* Network Identity & Logo Card */}
+                <div className="luxury-surface space-y-5 rounded-2xl p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="light-gold-text text-lg font-extrabold">
+                      {isAr ? 'الهوية الأساسية وشعار الشبكة' : 'Network Identity & Logo'}
+                    </h2>
                     <button
                       type="button"
-                      onClick={() => setNetwork({...network, logoUrl: ''})}
-                      className="text-xs text-red-300 hover:underline"
+                      disabled={saving}
+                      onClick={() => void handleSaveNetwork()}
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-extrabold"
                     >
-                      {isAr ? 'إزالة الشعار' : 'Remove Logo'}
+                      <Save className="h-4 w-4" />
+                      <span>{saving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : (isAr ? 'حفظ الهوية والشعار' : 'Save Identity')}</span>
                     </button>
-                  )}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'معرّف الشبكة (?net=...)' : 'Network Slug (?net=...)'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.slug}
+                        onChange={(e) =>
+                          setNetwork({
+                            ...network,
+                            slug: e.target.value.replace(/[^a-zA-Z0-9_-]/g, ''),
+                          })
+                        }
+                        className="theme-input font-mono-num light-gold-text min-h-[44px] w-full rounded-xl px-3.5 text-sm font-bold"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'اسم الشبكة التجاري' : 'Commercial Network Name'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.name}
+                        onChange={(e) => setNetwork({...network, name: e.target.value})}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm font-bold"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 border-t theme-divider pt-4">
+                    {network.logoUrl && (
+                      <img
+                        src={network.logoUrl}
+                        alt={network.name}
+                        className="h-16 w-16 rounded-2xl border-2 theme-border-strong object-cover"
+                      />
+                    )}
+                    <label className="gold-gradient-bg inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 text-xs font-extrabold">
+                      <ImagePlus className="h-4 w-4" />
+                      <span>{isAr ? 'رفع شعار الشبكة' : 'Upload Network Logo'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleLogoUpload}
+                        className="sr-only"
+                      />
+                    </label>
+                    {network.logoUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setNetwork({...network, logoUrl: ''})}
+                        className="text-xs font-semibold text-red-300 hover:underline"
+                      >
+                        {isAr ? 'إزالة الشعار' : 'Remove Logo'}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
 
-            {/* TAB 4: E-WALLETS & PURCHASE STEPS MANAGER */}
+            {/* TAB 3: WALLETS & PURCHASE STEPS */}
             {activeTab === 'wallets' && (
               <div className="space-y-6">
-                {/* Unified Code + Count Header */}
-                <div className="luxury-surface space-y-4 rounded-2xl p-6">
+                <div className="gold-card space-y-4 rounded-2xl p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h2 className="light-gold-text text-lg font-bold">
-                        {isAr ? 'إدارة الشراء عبر المحافظ الإلكترونية' : 'E-Wallets & Purchase Steps'}
+                      <h2 className="text-lg font-extrabold text-[#071024]">
+                        {isAr ? 'المحافظ وشراء الكروت' : 'Wallets & Card Purchases'}
                       </h2>
-                      <p className="mt-0.5 text-xs text-[#CBD5E1]">
-                        {isAr ? 'عدد المحافظ المدعومة حالياً:' : 'Supported Wallets Count:'}{' '}
-                        <strong className="font-mono-num light-gold-text">
+                      <p className="mt-0.5 text-xs font-bold text-[#1E293B]">
+                        {isAr ? 'عدد المحافظ المدعومة تلقائياً:' : 'Supported Wallets Count:'}{' '}
+                        <span className="font-mono-num gold-inner-dark light-gold-text ms-1 inline-block rounded-lg px-2.5 py-0.5 font-extrabold">
                           {network.wallets.length}
-                        </strong>
+                        </span>
                       </p>
                     </div>
                     <button
                       type="button"
                       disabled={saving}
                       onClick={() => void handleSaveNetwork()}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-bold"
+                      className="gold-inner-dark light-gold-text inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 text-xs font-extrabold"
                     >
                       <Save className="h-4 w-4" />
                       <span>{isAr ? 'حفظ الكود الموحد' : 'Save Unified Code'}</span>
@@ -1524,7 +1407,7 @@ export function AdminDashboard() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                    <label className="mb-1.5 block text-xs font-extrabold text-[#071024]">
                       {isAr ? 'كود الشبكة الموحد' : 'Unified Network Code'}
                     </label>
                     <input
@@ -1534,7 +1417,7 @@ export function AdminDashboard() {
                         setNetwork({...network, unifiedWalletCode: e.target.value})
                       }
                       placeholder="100200"
-                      className="theme-input font-mono-num light-gold-text min-h-[44px] w-full max-w-xs rounded-xl px-3.5 text-sm font-bold"
+                      className="theme-input font-mono-num light-gold-text min-h-[46px] w-full max-w-xs rounded-xl px-3.5 text-sm font-extrabold"
                     />
                   </div>
                 </div>
@@ -1574,8 +1457,8 @@ export function AdminDashboard() {
                       type="text"
                       value={walletCode}
                       onChange={(e) => setWalletCode(e.target.value)}
-                      placeholder={isAr ? 'كود المحفظة / كود الشبكة الخاص بها' : 'Wallet / Merchant Code'}
-                      className="theme-input font-mono-num light-gold-text min-h-[44px] rounded-xl px-3 text-xs"
+                      placeholder={isAr ? 'كود المحفظة / كود الشبكة' : 'Wallet / Merchant Code'}
+                      className="theme-input font-mono-num light-gold-text min-h-[44px] rounded-xl px-3 text-xs font-bold"
                     />
                     <input
                       type="text"
@@ -1612,7 +1495,7 @@ export function AdminDashboard() {
                       )}
                     </select>
 
-                    <label className="theme-btn-outline inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl px-3 text-xs font-semibold light-gold-text">
+                    <label className="theme-btn-outline inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl px-3 text-xs font-bold light-gold-text">
                       <ImagePlus className="h-3.5 w-3.5" />
                       <span>{isAr ? 'أو رفع شعار المحفظة' : 'Upload Logo'}</span>
                       <input
@@ -1641,7 +1524,7 @@ export function AdminDashboard() {
                   <button
                     type="button"
                     onClick={() => void handleSaveWalletDraft()}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl gold-gradient-bg px-5 text-xs font-bold"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl gold-gradient-bg px-5 text-xs font-extrabold"
                   >
                     {editingWalletId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     <span>
@@ -1656,8 +1539,8 @@ export function AdminDashboard() {
                   </button>
                 </div>
 
-                {/* Wallets List with Reorder, Edit, Delete */}
-                <div className="luxury-surface divide-y theme-divider rounded-2xl p-5">
+                {/* Wallets List */}
+                <div className="luxury-surface space-y-3 rounded-2xl p-5">
                   {network.wallets.length === 0 ? (
                     <p className="py-6 text-center text-xs text-[#94A3B8]">
                       {isAr ? 'لا توجد محافظ مضافة بعد.' : 'No wallets added yet.'}
@@ -1666,16 +1549,18 @@ export function AdminDashboard() {
                     network.wallets.map((w, idx) => (
                       <div
                         key={w.id}
-                        className="flex flex-wrap items-center justify-between gap-4 py-3.5"
+                        className="gold-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4"
                       >
                         <div className="flex min-w-0 flex-1 items-center gap-3">
                           <WalletIconBadge icon={w.icon} name={w.name} />
                           <div className="min-w-0">
-                            <div className="text-sm font-bold text-[#F8FAFC]">
+                            <div className="text-sm font-extrabold text-[#071024]">
                               {w.name} ·{' '}
-                              <span className="font-mono-num light-gold-text">{w.code}</span>
+                              <span className="font-mono-num gold-inner-dark light-gold-text rounded-md px-2 py-0.5 text-xs">
+                                {w.code}
+                              </span>
                             </div>
-                            <div className="mt-0.5 text-xs text-[#CBD5E1]">
+                            <div className="mt-1 text-xs font-semibold text-[#1E293B]">
                               {w.steps.length} {isAr ? 'خطوات شراء' : 'steps'}
                               {w.note ? ` · ${w.note}` : ''}
                             </div>
@@ -1688,7 +1573,7 @@ export function AdminDashboard() {
                             disabled={idx === 0}
                             onClick={() => void moveWallet(idx, -1)}
                             title={isAr ? 'تحريك للأعلى' : 'Move Up'}
-                            className="theme-btn-outline flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg disabled:opacity-40"
+                            className="gold-inner-dark light-gold-text flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg disabled:opacity-40"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
@@ -1697,7 +1582,7 @@ export function AdminDashboard() {
                             disabled={idx === network.wallets.length - 1}
                             onClick={() => void moveWallet(idx, 1)}
                             title={isAr ? 'تحريك للأسفل' : 'Move Down'}
-                            className="theme-btn-outline flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg disabled:opacity-40"
+                            className="gold-inner-dark light-gold-text flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg disabled:opacity-40"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
@@ -1705,7 +1590,7 @@ export function AdminDashboard() {
                             type="button"
                             onClick={() => startEditWallet(w)}
                             title={isAr ? 'تعديل' : 'Edit'}
-                            className="theme-btn-outline light-gold-text flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg"
+                            className="gold-inner-dark light-gold-text flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
@@ -1717,7 +1602,7 @@ export function AdminDashboard() {
                               })
                             }
                             title={isAr ? 'حذف' : 'Delete'}
-                            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-red-500/40 bg-red-950/30 text-red-300 hover:bg-red-900/45"
+                            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border-2 border-red-600 bg-red-950/90 text-red-200 hover:bg-red-900"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1729,21 +1614,20 @@ export function AdminDashboard() {
               </div>
             )}
 
-            {/* TAB 5: PACKAGES, POS & GUIDE (FULL CRUD) */}
+            {/* TAB 4: STANDALONE PRICES & PACKAGES */}
             {activeTab === 'packages' && (
               <div className="space-y-6">
-                {/* Packages */}
                 <div className="luxury-surface space-y-4 rounded-2xl p-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="light-gold-text text-base font-bold">
+                    <h2 className="light-gold-text text-lg font-extrabold">
                       {editingPkgId
                         ? isAr
                           ? 'تعديل الباقة'
                           : 'Edit Package'
                         : isAr
-                          ? 'إدارة الباقات والسرعات والأسعار'
-                          : 'Packages, Speeds & Pricing'}
-                    </h3>
+                          ? 'الأسعار والباقات والسرعات'
+                          : 'Prices, Packages & Speeds'}
+                    </h2>
                     {editingPkgId && (
                       <button
                         type="button"
@@ -1761,12 +1645,12 @@ export function AdminDashboard() {
                       value={pkgName}
                       onChange={(e) => setPkgName(e.target.value)}
                       placeholder={isAr ? 'اسم الباقة (مثال: باقة يومية)' : 'Package Name'}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
                     <select
                       value={pkgSpeed}
                       onChange={(e) => setPkgSpeed(e.target.value)}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     >
                       {STANDARD_SPEED_TIERS.map((s) => (
                         <option key={s.id} value={isAr ? s.ar : s.en}>
@@ -1779,7 +1663,7 @@ export function AdminDashboard() {
                       value={pkgDuration}
                       onChange={(e) => setPkgDuration(e.target.value)}
                       placeholder={isAr ? 'المدة (مثال: 24 ساعة)' : 'Duration (e.g. 24h)'}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
                     <input
                       type="number"
@@ -1787,26 +1671,26 @@ export function AdminDashboard() {
                       value={pkgPrice}
                       onChange={(e) => setPkgPrice(Number(e.target.value))}
                       placeholder={isAr ? 'السعر' : 'Price'}
-                      className="theme-input font-mono-num min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input font-mono-num min-h-[44px] rounded-xl px-3 text-xs font-bold"
                     />
                     <input
                       type="text"
                       value={pkgCurrency}
                       onChange={(e) => setPkgCurrency(e.target.value)}
                       placeholder={isAr ? 'العملة' : 'Currency'}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
                     <input
                       type="text"
                       value={pkgDesc}
                       onChange={(e) => setPkgDesc(e.target.value)}
                       placeholder={isAr ? 'وصف مختصر' : 'Short description'}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#CBD5E1]">
+                    <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#CBD5E1]">
                       <input
                         type="checkbox"
                         checked={pkgFeatured}
@@ -1819,7 +1703,7 @@ export function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => void handleSavePkgDraft()}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl gold-gradient-bg px-5 text-xs font-bold"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl gold-gradient-bg px-5 text-xs font-extrabold"
                     >
                       {editingPkgId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                       <span>
@@ -1833,26 +1717,40 @@ export function AdminDashboard() {
                       </span>
                     </button>
                   </div>
+                </div>
 
-                  <div className="divide-y theme-divider pt-2">
-                    {network.packages.map((p) => (
-                      <div key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                        <div className="flex items-center gap-2">
-                          {p.featured && <Star className="h-3.5 w-3.5 fill-current light-gold-text" />}
-                          <span>
-                            <strong className="text-[#F8FAFC]">{p.name}</strong> ·{' '}
-                            <span className="light-gold-text">{p.speedLabel}</span> ·{' '}
-                            <span className="text-[#CBD5E1]">{p.durationLabel}</span> ·{' '}
-                            <span className="font-mono-num light-gold-text font-bold">
-                              {p.price} {p.currency}
+                <div className="luxury-surface space-y-3 rounded-2xl p-6">
+                  {network.packages.length === 0 ? (
+                    <p className="py-6 text-center text-xs text-[#94A3B8]">
+                      {isAr ? 'لا توجد باقات مضافة بعد.' : 'No packages added yet.'}
+                    </p>
+                  ) : (
+                    network.packages.map((p) => (
+                      <div
+                        key={p.id}
+                        className="gold-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 text-xs"
+                      >
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          {p.featured && (
+                            <span className="gold-inner-dark flex h-7 w-7 items-center justify-center rounded-lg">
+                              <Star className="h-3.5 w-3.5 fill-current light-gold-text" />
                             </span>
-                          </span>
+                          )}
+                          <div>
+                            <div className="text-sm font-extrabold text-[#071024]">{p.name}</div>
+                            <div className="mt-0.5 font-semibold text-[#1E293B]">
+                              {p.speedLabel} · {p.durationLabel} ·{' '}
+                              <span className="font-mono-num gold-inner-dark light-gold-text rounded-md px-2 py-0.5 font-bold">
+                                {p.price} {p.currency}
+                              </span>
+                            </div>
+                          </div>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => startEditPkg(p)}
-                            className="light-gold-text hover:opacity-80"
+                            className="gold-inner-dark light-gold-text flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -1863,28 +1761,32 @@ export function AdminDashboard() {
                                 packages: network.packages.filter((x) => x.id !== p.id),
                               })
                             }
-                            className="text-red-300 hover:text-red-200"
+                            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border-2 border-red-600 bg-red-950/90 text-red-200 hover:bg-red-900"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    ))
+                  )}
                 </div>
+              </div>
+            )}
 
-                {/* POS Locations */}
+            {/* TAB 5: STANDALONE POINTS OF SALE (POS) */}
+            {activeTab === 'pos' && (
+              <div className="space-y-6">
                 <div className="luxury-surface space-y-4 rounded-2xl p-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="light-gold-text text-base font-bold">
+                    <h2 className="light-gold-text text-lg font-extrabold">
                       {editingPosId
                         ? isAr
                           ? 'تعديل نقطة البيع'
                           : 'Edit Point of Sale'
                         : isAr
-                          ? 'نقاط البيع المعتمدة'
+                          ? 'إدارة نقاط البيع المعتمدة'
                           : 'Authorized Points of Sale'}
-                    </h3>
+                    </h2>
                     {editingPosId && (
                       <button
                         type="button"
@@ -1902,34 +1804,34 @@ export function AdminDashboard() {
                       value={posName}
                       onChange={(e) => setPosName(e.target.value)}
                       placeholder={isAr ? 'اسم النقطة / المحل' : 'Shop Name'}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
                     <input
                       type="text"
                       value={posArea}
                       onChange={(e) => setPosArea(e.target.value)}
                       placeholder={isAr ? 'الموقع / الحي' : 'Location / Area'}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
                     <input
                       type="text"
                       value={posHours}
                       onChange={(e) => setPosHours(e.target.value)}
                       placeholder={isAr ? 'أوقات العمل' : 'Working Hours'}
-                      className="theme-input min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] rounded-xl px-3 text-xs"
                     />
                     <input
                       type="text"
                       value={posPhone}
                       onChange={(e) => setPosPhone(e.target.value)}
                       placeholder={isAr ? 'رقم التواصل' : 'Contact Phone'}
-                      className="theme-input font-mono-num min-h-[42px] rounded-xl px-3 text-xs"
+                      className="theme-input font-mono-num min-h-[44px] rounded-xl px-3 text-xs font-bold"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleSavePosDraft()}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-bold"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl gold-gradient-bg px-5 text-xs font-extrabold"
                   >
                     {editingPosId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     <span>
@@ -1942,19 +1844,30 @@ export function AdminDashboard() {
                           : 'Add & Save POS'}
                     </span>
                   </button>
+                </div>
 
-                  <div className="divide-y theme-divider">
-                    {network.posLocations.map((pos) => (
-                      <div key={pos.id} className="flex items-center justify-between py-2.5 text-xs">
-                        <span>
-                          <strong className="text-[#F8FAFC]">{pos.name}</strong> · {pos.area} ·{' '}
-                          {pos.hours} · <span className="font-mono-num">{pos.phone}</span>
-                        </span>
+                <div className="luxury-surface space-y-3 rounded-2xl p-6">
+                  {network.posLocations.length === 0 ? (
+                    <p className="py-6 text-center text-xs text-[#94A3B8]">
+                      {isAr ? 'لا توجد نقاط بيع مسجلة بعد.' : 'No points of sale added yet.'}
+                    </p>
+                  ) : (
+                    network.posLocations.map((pos) => (
+                      <div
+                        key={pos.id}
+                        className="gold-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 text-xs"
+                      >
+                        <div>
+                          <div className="text-sm font-extrabold text-[#071024]">{pos.name}</div>
+                          <div className="mt-0.5 font-semibold text-[#1E293B]">
+                            {[pos.area, pos.hours, pos.phone].filter(Boolean).join(' · ')}
+                          </div>
+                        </div>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => startEditPos(pos)}
-                            className="light-gold-text"
+                            className="gold-inner-dark light-gold-text flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -1965,28 +1878,206 @@ export function AdminDashboard() {
                                 posLocations: network.posLocations.filter((x) => x.id !== pos.id),
                               })
                             }
-                            className="text-red-300"
+                            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border-2 border-red-600 bg-red-950/90 text-red-200 hover:bg-red-900"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </div>
                       </div>
-                    ))}
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 6: CARDS, FEATURES, SUPPORT & GUIDE */}
+            {activeTab === 'features' && (
+              <div className="space-y-6">
+                {/* Support Card */}
+                <div className="luxury-surface space-y-4 rounded-2xl p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Phone className="h-5 w-5 light-gold-text" />
+                      <h2 className="light-gold-text text-base font-extrabold">
+                        {isAr ? 'بيانات خدمة العملاء والدعم الفني' : 'Customer Support Settings'}
+                      </h2>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={() => void handleSaveNetwork()}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-extrabold"
+                    >
+                      <Save className="h-4 w-4" />
+                      <span>{isAr ? 'حفظ الدعم' : 'Save Support'}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'رقم خدمة العملاء / واتساب' : 'Support Phone / WhatsApp'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.supportPhone}
+                        onChange={(e) => setNetwork({...network, supportPhone: e.target.value})}
+                        className="theme-input font-mono-num min-h-[44px] w-full rounded-xl px-3.5 text-sm font-bold"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'ساعات العمل' : 'Support Working Hours'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.supportHours || ''}
+                        onChange={(e) => setNetwork({...network, supportHours: e.target.value})}
+                        placeholder={isAr ? 'مثال: 8 صباحاً - 11 مساءً' : 'e.g. 8:00 AM - 11:00 PM'}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'رسالة خدمة العملاء' : 'Support Card Message'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.supportMessage || ''}
+                        onChange={(e) => setNetwork({...network, supportMessage: e.target.value})}
+                        placeholder={isAr ? 'نص توضيحي داخل بطاقة الدعم...' : 'Support message...'}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
+                      />
+                    </div>
                   </div>
                 </div>
 
-                {/* Guide / FAQ */}
+                {/* Tagline, Welcome, Religious, Continue, Ads */}
+                <div className="luxury-surface space-y-4 rounded-2xl p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="h-5 w-5 light-gold-text" />
+                      <h2 className="light-gold-text text-base font-extrabold">
+                        {isAr
+                          ? 'البطاقة الدينية، الترحيب، «أكمل من حيث توقفت» والإعلانات'
+                          : 'Welcome, Religious Card, Resume Banner & Ads'}
+                      </h2>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={() => void handleSaveNetwork()}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-extrabold"
+                    >
+                      <Save className="h-4 w-4" />
+                      <span>{isAr ? 'حفظ البطاقات والنصوص' : 'Save Feature Cards'}</span>
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                      {isAr ? 'العبارة التعريفية للشبكة' : 'Network Tagline'}
+                    </label>
+                    <input
+                      type="text"
+                      value={network.tagline}
+                      onChange={(e) => setNetwork({...network, tagline: e.target.value})}
+                      className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'الرسالة الترحيبية' : 'Welcome Message'}
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={network.welcomeMessage}
+                        onChange={(e) => setNetwork({...network, welcomeMessage: e.target.value})}
+                        className="theme-input w-full rounded-xl p-3 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'العبارة الدينية / بطاقة توعوية' : 'Religious / Awareness Card'}
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={network.religiousCard}
+                        onChange={(e) => setNetwork({...network, religiousCard: e.target.value})}
+                        className="theme-input w-full rounded-xl p-3 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'عنوان بطاقة «أكمل من حيث توقفت»' : 'Continue Section Title'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.continueTitle || ''}
+                        onChange={(e) => setNetwork({...network, continueTitle: e.target.value})}
+                        placeholder={isAr ? 'أكمل من حيث توقفت' : 'Continue Where You Left Off'}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'رسالة بطاقة «أكمل من حيث توقفت»' : 'Continue Section Message'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.continueMessage || ''}
+                        onChange={(e) => setNetwork({...network, continueMessage: e.target.value})}
+                        placeholder={isAr ? 'رسالة تذكيرية للمشترك...' : 'Short resume note...'}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'نص بنر العروض / الإعلان' : 'Promo Banner / Ad Text'}
+                      </label>
+                      <input
+                        type="text"
+                        value={network.promoBannerText}
+                        onChange={(e) => setNetwork({...network, promoBannerText: e.target.value})}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-[#CBD5E1]">
+                        {isAr ? 'رابط العرض (اختياري https://...)' : 'Promo Banner URL (optional)'}
+                      </label>
+                      <input
+                        type="url"
+                        value={network.promoBannerUrl}
+                        onChange={(e) => setNetwork({...network, promoBannerUrl: e.target.value})}
+                        className="theme-input min-h-[44px] w-full rounded-xl px-3.5 text-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Guide / FAQ CRUD */}
                 <div className="luxury-surface space-y-4 rounded-2xl p-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="light-gold-text text-base font-bold">
-                      {editingGuideId
-                        ? isAr
-                          ? 'تعديل الإرشاد'
-                          : 'Edit Guide Item'
-                        : isAr
-                          ? 'إرشادات الاشتراك والأسئلة الشائعة'
-                          : 'Subscription Guide & FAQ'}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <BookOpen className="h-5 w-5 light-gold-text" />
+                      <h3 className="light-gold-text text-base font-extrabold">
+                        {editingGuideId
+                          ? isAr
+                            ? 'تعديل الإرشاد'
+                            : 'Edit Guide Item'
+                          : isAr
+                            ? 'إرشادات الاشتراك والأسئلة الشائعة'
+                            : 'Subscription Guide & FAQ'}
+                      </h3>
+                    </div>
                     {editingGuideId && (
                       <button
                         type="button"
@@ -2004,7 +2095,7 @@ export function AdminDashboard() {
                       value={guideQ}
                       onChange={(e) => setGuideQ(e.target.value)}
                       placeholder={isAr ? 'السؤال أو العنوان' : 'Question / Heading'}
-                      className="theme-input min-h-[42px] w-full rounded-xl px-3 text-xs"
+                      className="theme-input min-h-[44px] w-full rounded-xl px-3 text-xs"
                     />
                     <textarea
                       rows={2}
@@ -2016,7 +2107,7 @@ export function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => void handleSaveGuideDraft()}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-bold"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl gold-gradient-bg px-4 text-xs font-extrabold"
                     >
                       {editingGuideId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                       <span>
@@ -2031,20 +2122,23 @@ export function AdminDashboard() {
                     </button>
                   </div>
 
-                  <div className="divide-y theme-divider">
+                  <div className="space-y-2.5 pt-2">
                     {network.instructions.map((g) => (
-                      <div key={g.id} className="flex items-start justify-between gap-3 py-2.5 text-xs">
+                      <div
+                        key={g.id}
+                        className="gold-card flex items-start justify-between gap-3 rounded-2xl p-4 text-xs"
+                      >
                         <div>
-                          <div className="light-gold-text font-bold">{g.question}</div>
-                          <div className="mt-0.5 text-[#CBD5E1]">{g.answer}</div>
+                          <div className="font-extrabold text-[#071024]">{g.question}</div>
+                          <div className="mt-1 font-semibold text-[#1E293B]">{g.answer}</div>
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
                           <button
                             type="button"
                             onClick={() => startEditGuide(g)}
-                            className="light-gold-text"
+                            className="gold-inner-dark light-gold-text flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg"
                           >
-                            <Pencil className="h-4 w-4" />
+                            <Pencil className="h-3.5 w-3.5" />
                           </button>
                           <button
                             type="button"
@@ -2053,9 +2147,9 @@ export function AdminDashboard() {
                                 instructions: network.instructions.filter((x) => x.id !== g.id),
                               })
                             }
-                            className="text-red-300"
+                            className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border-2 border-red-600 bg-red-950/90 text-red-200 hover:bg-red-900"
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
                       </div>
@@ -2405,8 +2499,8 @@ export function AdminDashboard() {
 
             <p className="text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
               {isAr
-                ? 'سيتم استعادة الألوان والخلفيات والحواف الافتراضية (كحلي عميق + ذهبي فاتح + حواف زرقاء) وإعادة تعبئة البيانات التجريبية الافتراضية للمحافظ والباقات ونقاط البيع والدعم والإرشادات. ستبقى كروتك المولدة كما هي.'
-                : 'This restores the default theme (Deep Navy + Light Gold + Blue Borders) and default starter data for wallets, packages, POS, support, and guide. Your generated voucher cards remain intact.'}
+                ? 'سيتم استعادة الألوان والخلفيات والحواف الافتراضية (كحلي ملكي + بطاقات ذهبية ناصعة + حواف زرقاء بارزة) وإعادة تعبئة البيانات التجريبية الافتراضية للمحافظ والباقات ونقاط البيع والدعم والإرشادات. ستبقى كروتك المولدة كما هي.'
+                : 'This restores the default theme (Royal Navy + Bright Gold cards + Blue Borders) and default starter data for wallets, packages, POS, support, and guide. Your generated voucher cards remain intact.'}
             </p>
 
             <div className="mt-6 flex flex-wrap justify-end gap-2.5">

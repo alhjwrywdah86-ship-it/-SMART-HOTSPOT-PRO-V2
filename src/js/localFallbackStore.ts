@@ -1,10 +1,11 @@
-import type {
-  AdvancedCardOptions,
-  HotspotCard,
-  NetworkStats,
-  PublicNetworkConfig,
-  RedeemResult,
-  SalesLog,
+import {
+  DEFAULT_NETWORK_THEME,
+  type AdvancedCardOptions,
+  type HotspotCard,
+  type NetworkStats,
+  type PublicNetworkConfig,
+  type RedeemResult,
+  type SalesLog,
 } from '../types/hotspot';
 
 interface LocalStoredNetwork extends PublicNetworkConfig {
@@ -261,13 +262,7 @@ export async function localAdminRegister(payload: {
     promoBannerText: '',
     promoBannerUrl: '',
     unifiedWalletCode: '',
-    theme: {
-      bgColor: '#0A1120',
-      surfaceColor: '#111B33',
-      lightGoldColor: '#F7DF8E',
-      borderPreset: 'blue',
-      borderColor: '#3B82F6',
-    },
+    theme: {...DEFAULT_NETWORK_THEME},
     wallets: [],
     packages: [],
     posLocations: [],
@@ -474,3 +469,75 @@ export function localAdminBulkDeleteCards(
   saveLocalStore(store);
   return before - store.cards.length;
 }
+
+export function localMirrorPublicNetwork(net: PublicNetworkConfig): void {
+  const store = loadLocalStore();
+  const idx = store.networks.findIndex((n) => n.id === net.id || n.slug === net.slug);
+  if (idx !== -1) {
+    store.networks[idx] = {
+      ...store.networks[idx],
+      ...net,
+    };
+  } else {
+    store.networks.push({
+      ...net,
+      ownerEmail: 'synced@local',
+      passwordSalt: '',
+      passwordDigest: '',
+    });
+  }
+  saveLocalStore(store);
+}
+
+export function localResetOrSeedDefaultNetwork(
+  patch: Partial<PublicNetworkConfig>,
+  targetSlug?: string,
+): PublicNetworkConfig {
+  const store = loadLocalStore();
+  const slug = (targetSlug || store.networks[0]?.slug || 'demo_net').toLowerCase();
+  const idx = store.networks.findIndex((n) => n.slug.toLowerCase() === slug);
+  const nowIso = new Date().toISOString();
+
+  if (idx !== -1) {
+    store.networks[idx] = {
+      ...store.networks[idx],
+      ...patch,
+      updatedAt: nowIso,
+    };
+    saveLocalStore(store);
+    return toPublic(store.networks[idx]);
+  }
+
+  const newNet: LocalStoredNetwork = {
+    id: createUuid(),
+    slug,
+    name: patch.name || 'SMART HOTSPOT PRO',
+    ownerEmail: 'demo@hotspot.local',
+    passwordSalt: '',
+    passwordDigest: '',
+    tagline: patch.tagline || '',
+    welcomeMessage: patch.welcomeMessage || '',
+    religiousCard: patch.religiousCard || '',
+    continueTitle: patch.continueTitle || '',
+    continueMessage: patch.continueMessage || '',
+    supportPhone: patch.supportPhone || '',
+    supportHours: patch.supportHours || '',
+    supportMessage: patch.supportMessage || '',
+    logoUrl: patch.logoUrl || '',
+    promoBannerText: patch.promoBannerText || '',
+    promoBannerUrl: patch.promoBannerUrl || '',
+    unifiedWalletCode: patch.unifiedWalletCode || '',
+    theme: patch.theme,
+    wallets: patch.wallets || [],
+    packages: patch.packages || [],
+    posLocations: patch.posLocations || [],
+    instructions: patch.instructions || [],
+    mikrotikHost: '',
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+  store.networks.push(newNet);
+  saveLocalStore(store);
+  return toPublic(newNet);
+}
+

@@ -194,23 +194,23 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
       aria-modal="true"
     >
       <div className="luxury-surface-elevated flex max-h-[90vh] w-full max-w-lg flex-col rounded-t-3xl sm:rounded-2xl">
-        <div className="flex items-center justify-between border-b theme-border px-5 py-4">
+        <div className="gold-card flex items-center justify-between rounded-t-3xl border-b-2 theme-border-strong px-5 py-4 sm:rounded-t-2xl">
           <div className="flex items-center gap-2">
-            <QrCode className="h-5 w-5 light-gold-text" />
-            <h3 className="text-base font-bold light-gold-text">{t.qrModalTitle}</h3>
+            <QrCode className="h-5 w-5 text-[#071024]" />
+            <h3 className="text-base font-extrabold text-[#071024]">{t.qrModalTitle}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="theme-btn-outline flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl"
+            className="gold-inner-dark flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl light-gold-text"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border theme-border bg-[#070B16]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-2 theme-border-strong bg-[#070B16]">
             <video
               ref={videoRef}
               playsInline
@@ -220,7 +220,7 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
             <canvas ref={canvasRef} className="hidden" />
             {!scanning && (
               <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-                <QrCode className="light-gold-text mb-3 h-12 w-12 opacity-80" />
+                <QrCode className="light-gold-text mb-3 h-12 w-12 opacity-90" />
                 <p className="text-xs leading-relaxed text-[#CBD5E1]">{t.qrScanningHint}</p>
               </div>
             )}
@@ -230,8 +230,8 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
             <button
               type="button"
               onClick={() => startCamera(1)}
-              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
-                activeCam === 1 ? 'gold-gradient-bg' : 'theme-btn-outline light-gold-text'
+              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
+                activeCam === 1 ? 'gold-inner-dark light-gold-text' : 'gold-gradient-bg'
               }`}
             >
               <Camera className="h-4 w-4" />
@@ -241,16 +241,16 @@ export function QrScannerModal({open, onClose, lang, onDetectedCode}: QrScannerM
             <button
               type="button"
               onClick={() => startCamera(2)}
-              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
-                activeCam === 2 ? 'gold-gradient-bg' : 'theme-btn-outline light-gold-text'
+              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors ${
+                activeCam === 2 ? 'gold-inner-dark light-gold-text' : 'gold-gradient-bg'
               }`}
             >
               <Camera className="h-4 w-4" />
               <span>{t.qrStartCam2}</span>
             </button>
 
-            <label className="theme-btn-outline inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold">
-              <ImagePlus className="h-4 w-4 light-gold-text" />
+            <label className="gold-gradient-bg inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold">
+              <ImagePlus className="h-4 w-4" />
               <span>{t.qrUploadImage}</span>
               <input
                 type="file"

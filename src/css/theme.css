@@ -1,17 +1,20 @@
 :root {
-  --theme-bg: #0a1120;
-  --theme-surface: #111b33;
-  --theme-surface-rgba: rgba(17, 27, 51, 0.92);
-  --theme-gold-light: #f7df8e;
-  --theme-gold-glow: rgba(247, 223, 142, 0.24);
-  --theme-border-hex: #3b82f6;
-  --theme-border-soft: rgba(59, 130, 246, 0.35);
-  --theme-border-strong: rgba(59, 130, 246, 0.68);
-  --theme-border-subtle: rgba(59, 130, 246, 0.2);
+  --theme-bg: #0b152b;
+  --theme-surface: #122142;
+  --theme-surface-rgba: rgba(18, 33, 66, 0.94);
+  --theme-gold-light: #facc15;
+  --theme-gold-hi: #fef08a;
+  --theme-gold-deep: #eab308;
+  --theme-gold-glow: rgba(250, 204, 21, 0.45);
+  --theme-border-hex: #2563eb;
+  --theme-border-soft: rgba(37, 99, 235, 0.72);
+  --theme-border-strong: rgba(37, 99, 235, 0.95);
+  --theme-border-subtle: rgba(37, 99, 235, 0.28);
 
   --ivory-100: #f8fafc;
   --ivory-300: #cbd5e1;
   --ivory-500: #94a3b8;
+  --ink-navy: #071024;
 }
 
 html {
@@ -22,8 +25,8 @@ html {
 body {
   background-color: var(--theme-bg);
   background-image:
-    radial-gradient(circle at 18% 12%, var(--theme-border-subtle), transparent 46%),
-    radial-gradient(circle at 82% 88%, var(--theme-gold-glow), transparent 44%);
+    radial-gradient(circle at 15% 10%, var(--theme-border-subtle), transparent 44%),
+    radial-gradient(circle at 85% 88%, rgba(250, 204, 21, 0.16), transparent 46%);
   background-attachment: fixed;
   color: var(--ivory-100);
   overflow-x: hidden;
@@ -40,38 +43,63 @@ body {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #fff4cc 0%, var(--theme-gold-light) 52%, #e2b84b 100%);
+  background: linear-gradient(135deg, #fffbeb 0%, var(--theme-gold-hi) 45%, var(--theme-gold-light) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .light-gold-text {
-  color: var(--theme-gold-light);
+  color: var(--theme-gold-hi);
 }
 
+/* Primary Bright Gold Button */
 .gold-gradient-bg {
-  background: linear-gradient(135deg, #fff1bd 0%, var(--theme-gold-light) 55%, #d9ac3e 100%);
-  color: #09101f;
-  border: 1px solid var(--theme-border-soft);
+  background: linear-gradient(135deg, var(--theme-gold-hi) 0%, var(--theme-gold-light) 55%, var(--theme-gold-deep) 100%);
+  color: var(--ink-navy);
+  border: 2px solid var(--theme-border-hex);
+  box-shadow: 0 6px 18px -6px var(--theme-gold-glow);
+  transition: transform 150ms ease, filter 150ms ease, border-color 150ms ease;
 }
 
 .gold-gradient-bg:hover {
-  background: linear-gradient(135deg, #fff6d4 0%, #fae7a5 55%, #e6bc4e 100%);
+  filter: brightness(1.06);
   border-color: var(--theme-border-strong);
 }
 
+/* Bright Gold Card Surface with Prominent Blue/Red/Custom Border */
+.gold-card {
+  background: linear-gradient(150deg, var(--theme-gold-hi) 0%, var(--theme-gold-light) 58%, var(--theme-gold-deep) 100%);
+  color: var(--ink-navy);
+  border: 2.5px solid var(--theme-border-hex);
+  box-shadow:
+    0 12px 30px -10px rgba(0, 0, 0, 0.55),
+    0 0 22px -6px var(--theme-gold-glow);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Glowing Gold Footer Card */
+.gold-glow-footer {
+  background: linear-gradient(135deg, var(--theme-gold-hi) 0%, var(--theme-gold-light) 50%, var(--theme-gold-deep) 100%);
+  color: var(--ink-navy);
+  border: 2.5px solid var(--theme-border-hex);
+  box-shadow:
+    0 0 30px var(--theme-gold-glow),
+    0 10px 26px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Dark Navy Card Surface with Prominent Blue/Red/Custom Border */
 .luxury-surface {
   background: linear-gradient(180deg, var(--theme-surface-rgba) 0%, var(--theme-bg) 100%);
-  border: 1.5px solid var(--theme-border-soft);
-  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--theme-border-soft);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
   transition: border-color 180ms ease, background 220ms ease;
 }
 
 .luxury-surface-elevated {
   background: linear-gradient(180deg, var(--theme-surface) 0%, var(--theme-bg) 100%);
-  border: 1.5px solid var(--theme-border-strong);
-  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.65);
+  border: 2.5px solid var(--theme-border-hex);
+  box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
   transition: border-color 180ms ease, background 220ms ease;
 }
 
@@ -80,43 +108,50 @@ body {
 }
 
 .theme-border-strong {
-  border-color: var(--theme-border-strong) !important;
+  border-color: var(--theme-border-hex) !important;
 }
 
 .theme-divider {
   border-color: var(--theme-border-subtle) !important;
 }
 
+/* High-contrast input inside either dark or gold cards */
 .theme-input {
-  background-color: rgba(7, 11, 22, 0.72);
-  border: 1.5px solid var(--theme-border-soft);
-  color: var(--ivory-100);
+  background-color: #091224;
+  border: 2px solid var(--theme-border-hex);
+  color: #f8fafc;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .theme-input:focus {
   outline: none;
   border-color: var(--theme-border-hex);
-  box-shadow: 0 0 0 2px var(--theme-border-subtle);
+  box-shadow: 0 0 0 3px var(--theme-border-subtle);
 }
 
+/* Outlined button with prominent border */
 .theme-btn-outline {
-  background-color: rgba(15, 23, 42, 0.72);
-  border: 1.5px solid var(--theme-border-soft);
-  color: var(--ivory-100);
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  background-color: #0b162c;
+  border: 2px solid var(--theme-border-hex);
+  color: #f8fafc;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
 .theme-btn-outline:hover {
-  border-color: var(--theme-border-hex);
-  background-color: var(--theme-border-subtle);
+  background-color: #13254a;
+}
+
+/* Secondary dark-navy pill/panel inside a bright gold card */
+.gold-inner-dark {
+  background-color: #091226;
+  color: #f8fafc;
+  border: 2px solid var(--theme-border-hex);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle themed scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -132,7 +167,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--theme-border-strong);
+  background: var(--theme-border-hex);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -145,7 +180,6 @@ body {
   }
 }
 
-/* Print Styles for Voucher Cards Sheet */
 @media print {
   body {
     background: #ffffff !important;
